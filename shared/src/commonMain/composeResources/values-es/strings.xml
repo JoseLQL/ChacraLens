@@ -145,11 +145,6 @@
     <string name="settings_cloud_pending">Análisis por sincronizar: %1$s</string>
     <string name="settings_cloud_last_sync">Última sincronización: %1$s</string>
     <string name="settings_cloud_error">Falló la última sincronización: %1$s</string>
-    <string name="settings_model">Modelo</string>
-    <string name="settings_model_version">Versión</string>
-    <string name="settings_model_classes">Clases</string>
-    <string name="settings_model_offline">Funciona sin internet</string>
-    <string name="settings_yes">Sí</string>
     <string name="settings_reset">Borrar todos los datos</string>
     <string name="settings_reset_done">Se borraron todos los datos locales.</string>
     <string name="settings_cloud_auto">Se sincroniza solo cada 30 segundos mientras la app está abierta.</string>

@@ -90,6 +90,8 @@ The app works **100 % offline** without any configuration. To enable sync:
 
 `local.properties` is git-ignored. A Gradle task turns the two values into a generated `CloudConfig` object at build time.
 
+**Privacy:** each device gets a random farm code such as `CHACRA-K7Q3-9XZP` (about 8.5 × 10¹¹ combinations). Every request sends it in an `x-farm-code` header, and Row Level Security in the database only lets a request insert or read the rows of that code, so one farm cannot list another farm's analyses even with the public key from the app. Only the diagnosis label, confidence, date, device type and a 256 px leaf thumbnail are uploaded; no name or location.
+
 ## Architecture
 
 ```mermaid

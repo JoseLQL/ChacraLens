@@ -434,3 +434,4 @@ One entry per label (6). Content is informational; the app shows a disclaimer: "
 
 - 2026-12-05: Zone outbreak alerts removed (they need many real users to be meaningful). Settings keeps the farm code (links phone and desktop), cloud sync status, model info and data reset. The `zone` column and `zone_alerts` view in Supabase are no longer used and can be dropped.
 - 2026-12-05: Local storage moved from JSON files to SQLite (androidx.sqlite bundled driver, commonMain). Existing JSON data is imported on first launch.
+- 2026-12-05: Cloud privacy: random 8-character farm codes (legacy 4-digit codes are replaced), `x-farm-code` header and Row Level Security per farm code (docs/supabase.sql). Model section removed from Settings.

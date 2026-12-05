@@ -145,11 +145,6 @@
     <string name="settings_cloud_pending">Analyses waiting to sync: %1$s</string>
     <string name="settings_cloud_last_sync">Last sync: %1$s</string>
     <string name="settings_cloud_error">Last sync failed: %1$s</string>
-    <string name="settings_model">Model</string>
-    <string name="settings_model_version">Version</string>
-    <string name="settings_model_classes">Classes</string>
-    <string name="settings_model_offline">Works offline</string>
-    <string name="settings_yes">Yes</string>
     <string name="settings_reset">Delete all data</string>
     <string name="settings_reset_done">All local data was deleted.</string>
     <string name="settings_cloud_auto">Syncs automatically every 30 seconds while the app is open.</string>

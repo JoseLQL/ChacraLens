@@ -43,7 +43,7 @@ internal data class AnalysisRow(
 
 /**
  * Adapter: [CloudSync] over the Supabase REST APIs (PostgREST + Storage), with the public anon key.
- * Row Level Security on the server allows anonymous insert/read only (SPEC §8.2).
+ * Row Level Security on the server restricts every request to the rows of the farm code it sends (SPEC §8.2).
  */
 class SupabaseCloudSync(
     private val client: HttpClient,
@@ -84,6 +84,7 @@ class SupabaseCloudSync(
         )
         val response = client.post("$baseUrl/rest/v1/analyses") {
             authorize()
+            farm(farmCode)
             header("Prefer", "resolution=ignore-duplicates,return=minimal")
             contentType(ContentType.Application.Json)
             setBody(json.encodeToString(ListSerializer(AnalysisRow.serializer()), listOf(row)))
@@ -95,6 +96,7 @@ class SupabaseCloudSync(
     override suspend fun fetchFarm(farmCode: String): List<RemoteAnalysis> {
         val response = client.get("$baseUrl/rest/v1/analyses") {
             authorize()
+            farm(farmCode)
             parameter("farm_code", "eq.$farmCode")
             parameter("order", "created_at.desc")
             parameter("limit", FETCH_LIMIT)
@@ -123,11 +125,20 @@ class SupabaseCloudSync(
         if (anonKey.startsWith("eyJ")) header(HttpHeaders.Authorization, "Bearer $anonKey")
     }
 
+    /**
+     * Sends the farm code as a header: Row Level Security on the server only lets a request
+     * insert or read rows of that code (see docs/supabase.sql), so other farms stay private.
+     */
+    private fun HttpRequestBuilder.farm(farmCode: String) {
+        header(FARM_HEADER, farmCode)
+    }
+
     private suspend fun HttpResponse.fail(what: String): Nothing =
         error("Cloud $what failed: HTTP ${status.value} ${bodyAsText().take(ERROR_BODY_LIMIT)}")
 
     private companion object {
         const val BUCKET = "leaf-thumbs"
+        const val FARM_HEADER = "x-farm-code"
         const val FETCH_LIMIT = 100
         const val ERROR_BODY_LIMIT = 160
 

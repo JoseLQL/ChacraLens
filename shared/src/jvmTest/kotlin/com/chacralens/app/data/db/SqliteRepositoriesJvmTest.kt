@@ -101,7 +101,7 @@ class SqliteRepositoriesJvmTest {
     fun settingsCreateAFarmCodeOnce() = runTest {
         val repository = SqliteSettingsRepository(database())
         val first = repository.current().farmCode
-        assertTrue(first.startsWith("CHACRA-"))
+        assertTrue(Regex("""CHACRA-[A-Z2-9]{4}-[A-Z2-9]{4}""").matches(first), first)
         assertEquals(first, repository.current().farmCode)
 
         repository.update { FarmSettings(farmCode = "MI-CHACRA") }
@@ -122,7 +122,9 @@ class SqliteRepositoriesJvmTest {
         assertEquals(DiseaseLabel.COMMON_RUST, old?.prediction?.label)
         assertEquals(SyncStatus.SYNCED, old?.syncStatus)
         assertEquals("old", SqliteFollowUpRepository(db).get("f")?.baselineId)
-        assertEquals("CHACRA-1234", SqliteSettingsRepository(db).current().farmCode)
+        // Short legacy codes are guessable, so they are replaced by a long random one.
+        val code = SqliteSettingsRepository(db).current().farmCode
+        assertTrue(code != "CHACRA-1234" && code.length == "CHACRA-XXXX-XXXX".length, code)
         assertTrue(files.files.keys.none { it.endsWith(".json") })
     }
 }

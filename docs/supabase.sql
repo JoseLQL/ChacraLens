@@ -1,5 +1,7 @@
 -- ChacraLens cloud backend (optional). Run once in the Supabase SQL editor.
--- The app only uses the public publishable/anon key; Row Level Security allows anonymous insert and read.
+-- The app only uses the public publishable/anon key. Privacy comes from Row Level Security:
+-- every request sends its farm code in the `x-farm-code` header, and a request can only
+-- insert or read rows of that code. Farm codes are long and random (CHACRA-XXXX-XXXX).
 
 create table if not exists public.analyses (
   id uuid primary key,
@@ -13,12 +15,32 @@ create table if not exists public.analyses (
 
 create index if not exists analyses_farm_code_created_at on public.analyses (farm_code, created_at desc);
 
-alter table public.analyses enable row level security;
-create policy "anon insert" on public.analyses for insert to anon with check (true);
-create policy "anon read"   on public.analyses for select to anon using (true);
+-- Farm code sent by the app in the request header (PostgREST exposes headers to SQL).
+create or replace function public.request_farm_code() returns text
+language sql stable
+as $$ select nullif(current_setting('request.headers', true)::json ->> 'x-farm-code', '') $$;
 
--- Small JPEG thumbnails (max 256 px), public bucket.
+alter table public.analyses enable row level security;
+drop policy if exists "anon insert" on public.analyses;
+drop policy if exists "anon read" on public.analyses;
+drop policy if exists "farm insert" on public.analyses;
+drop policy if exists "farm read" on public.analyses;
+create policy "farm insert" on public.analyses for insert to anon
+  with check (farm_code = public.request_farm_code());
+create policy "farm read" on public.analyses for select to anon
+  using (farm_code = public.request_farm_code());
+
+-- Small JPEG thumbnails (max 256 px). Paths are <farm code>/<random uuid>.jpg and are only
+-- known through the rows above. The bucket serves files by exact path, but nobody can list it:
+-- there is no SELECT policy on storage.objects.
 insert into storage.buckets (id, name, public) values ('leaf-thumbs', 'leaf-thumbs', true)
 on conflict (id) do nothing;
-create policy "anon upload thumbs" on storage.objects for insert to anon with check (bucket_id = 'leaf-thumbs');
-create policy "anon read thumbs"   on storage.objects for select to anon using (bucket_id = 'leaf-thumbs');
+drop policy if exists "anon upload thumbs" on storage.objects;
+drop policy if exists "anon read thumbs" on storage.objects;
+drop policy if exists "farm upload thumbs" on storage.objects;
+create policy "farm upload thumbs" on storage.objects for insert to anon
+  with check (bucket_id = 'leaf-thumbs');
+
+-- Left over from earlier versions (zone alerts were removed).
+drop view if exists public.zone_alerts;
+alter table public.analyses drop column if exists zone;
