@@ -153,4 +153,5 @@
     <string name="settings_reset">Delete all data</string>
     <string name="settings_reset_done">All local data was deleted.</string>
     <string name="settings_cloud_auto">Syncs automatically every 30 seconds while the app is open.</string>
+    <string name="result_not_a_plant">Only %1$s of the photo has plant colors, so it does not look like a leaf. Take a close photo of a single corn leaf.</string>
 </resources>

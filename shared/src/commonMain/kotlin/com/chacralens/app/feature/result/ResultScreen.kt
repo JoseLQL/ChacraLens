@@ -60,6 +60,7 @@ import chacralens.shared.generated.resources.result_heatmap_loading
 import chacralens.shared.generated.resources.result_heatmap_show
 import chacralens.shared.generated.resources.result_inference_time
 import chacralens.shared.generated.resources.result_not_a_leaf
+import chacralens.shared.generated.resources.result_not_a_plant
 import chacralens.shared.generated.resources.result_prevention
 import chacralens.shared.generated.resources.result_probabilities
 import chacralens.shared.generated.resources.result_save
@@ -283,20 +284,27 @@ private fun DiagnosisDetails(
                 )
             }
             Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    formatPercent(prediction.confidence),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                )
+                if (!prediction.rejectedByColorCheck) {
+                    Text(
+                        formatPercent(prediction.confidence),
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
                 SeverityChip(DecisionRules.severity(prediction))
             }
         }
         when {
+            prediction.rejectedByColorCheck ->
+                Notice(stringResource(Res.string.result_not_a_plant, formatPercent(prediction.plantCoverage)))
             DecisionRules.isNotALeaf(prediction) -> Notice(stringResource(Res.string.result_not_a_leaf))
             DecisionRules.isUncertain(prediction) -> Notice(stringResource(Res.string.result_uncertain))
         }
-        SectionLabel(stringResource(Res.string.result_probabilities))
-        ProbabilityBars(prediction)
+        // Model scores are meaningless for a photo that is not a plant, so they are hidden.
+        if (!prediction.rejectedByColorCheck) {
+            SectionLabel(stringResource(Res.string.result_probabilities))
+            ProbabilityBars(prediction)
+        }
         diagnosis.inferenceMillis?.let { millis ->
             Text(
                 stringResource(Res.string.result_inference_time, millis.toString()),

@@ -9,10 +9,19 @@ class DiagnosisEngine(
     private val classifier: LeafClassifier,
 ) : AutoCloseable {
 
-    /** Diagnoses the encoded image in [imageBytes]. Blocking: call it off the main thread. */
+    /**
+     * Diagnoses the encoded image in [imageBytes]. Blocking: call it off the main thread.
+     * Images with almost no plant colors are reported as [DiseaseLabel.NOT_A_LEAF] without trusting
+     * the model, which would otherwise pick a disease for any photo (see [PlantColorCheck]).
+     */
     fun diagnose(imageBytes: ByteArray): Prediction {
         val input = decoder.decodeToTensor(imageBytes, ModelSpec.INPUT_SIZE)
-        return toPrediction(classifier.classify(input))
+        val coverage = PlantColorCheck.coverage(input, ModelSpec.INPUT_SIZE)
+        if (coverage < PlantColorCheck.MIN_COVERAGE) {
+            return toPrediction(FloatArray(ModelSpec.CLASS_COUNT) { if (it == DiseaseLabel.NOT_A_LEAF.ordinal) 1f else 0f })
+                .copy(plantCoverage = coverage, rejectedByColorCheck = true)
+        }
+        return toPrediction(classifier.classify(input)).copy(plantCoverage = coverage)
     }
 
     /** Occlusion heatmap showing which regions drove the [label] probability. Blocking. */

@@ -153,4 +153,5 @@
     <string name="settings_reset">Borrar todos los datos</string>
     <string name="settings_reset_done">Se borraron todos los datos locales.</string>
     <string name="settings_cloud_auto">Se sincroniza solo cada 30 segundos mientras la app está abierta.</string>
+    <string name="result_not_a_plant">Solo el %1$s de la foto tiene colores de planta: no parece una hoja. Toma una foto de cerca de una sola hoja de maíz.</string>
 </resources>
