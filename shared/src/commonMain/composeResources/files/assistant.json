@@ -1,0 +1,767 @@
+{
+ "version": 2,
+ "sources": {
+  "cpn_rust": "Crop Protection Network, Common Rust of Corn (2018)",
+  "osu_rust": "Ohio State University, Common Rust of Corn PLPATH-CER-02 (2016)",
+  "cpn_nclb": "Crop Protection Network, Northern Corn Leaf Blight (2018)",
+  "cpn_gls": "Crop Protection Network, Gray Leaf Spot of Corn (2018)",
+  "isu_fungicide": "Iowa State University, Fungicide application to corn at tasseling (2007)",
+  "osu_tillage": "Ohio State University, Tillage is useful for managing tar spot and other diseases (2021)",
+  "inia_faw": "INIA Perú, Manejo integrado del gusano cogollero del maíz (2020)",
+  "isu_faw": "Iowa State University, Fall Armyworm",
+  "fao_faw": "FAO, Gusano cogollero del maíz: preguntas frecuentes",
+  "app": "ChacraLens"
+ },
+ "fallback": {
+  "es": "Solo sé de enfermedades y plagas del maíz y de cómo usar la app. Pregúntame por la roya, el tizón foliar, la mancha gris o el cogollero. Para otros temas, consulta a tu agrónomo.",
+  "en": "I only know about corn diseases and pests and how to use the app. Ask me about rust, leaf blight, gray leaf spot or armyworm. For other topics, ask your agronomist."
+ },
+ "entries": [
+  {
+   "id": "rust_identify",
+   "label": "roya_comun",
+   "keywords": {
+    "es": [
+     "roya",
+     "reconocer",
+     "reconozco",
+     "como se",
+     "sintomas",
+     "se ve",
+     "saber",
+     "identificar",
+     "que es"
+    ],
+    "en": [
+     "rust",
+     "recognize",
+     "identify",
+     "symptoms",
+     "look",
+     "know",
+     "what is"
+    ]
+   },
+   "question": {
+    "es": "¿Qué es la roya y cómo la reconozco?",
+    "en": "What is rust and how do I recognize it?"
+   },
+   "answer": {
+    "es": "La roya común forma pústulas pequeñas (menos de 6 mm), ovaladas o alargadas, de color café rojizo, en ambas caras de la hoja. Están llenas de esporas. Al final de la campaña se oscurecen hasta café negruzco.",
+    "en": "Common rust forms small (under 6 mm) oval to elongated reddish-brown pustules on both sides of the leaf. They are full of spores. Late in the season they darken to brownish-black."
+   },
+   "sources": [
+    "cpn_rust",
+    "osu_rust"
+   ]
+  },
+  {
+   "id": "rust_vs_blight",
+   "label": null,
+   "keywords": {
+    "es": [
+     "roya",
+     "tizon",
+     "diferencia",
+     "diferencio",
+     "distinguir",
+     "distingo",
+     "versus",
+     "vs"
+    ],
+    "en": [
+     "rust",
+     "blight",
+     "difference",
+     "tell apart",
+     "distinguish",
+     "versus",
+     "vs"
+    ]
+   },
+   "question": {
+    "es": "¿En qué se diferencia la roya del tizón?",
+    "en": "How is rust different from leaf blight?"
+   },
+   "answer": {
+    "es": "La roya forma muchas pústulas pequeñas (menos de 6 mm) en ambas caras de la hoja. El tizón foliar forma lesiones largas y elípticas, de 2,5 a 15 cm, primero gris verdoso y luego gris claro o café claro.",
+    "en": "Rust forms many small pustules (under 6 mm) on both sides of the leaf. Northern leaf blight forms long elliptical lesions, 2.5 to 15 cm, gray-green at first and later pale gray or tan."
+   },
+   "sources": [
+    "osu_rust",
+    "cpn_nclb"
+   ]
+  },
+  {
+   "id": "gray_vs_blight",
+   "label": null,
+   "keywords": {
+    "es": [
+     "mancha gris",
+     "tizon",
+     "diferencia",
+     "diferencio",
+     "distinguir",
+     "distingo",
+     "rectangular"
+    ],
+    "en": [
+     "gray leaf spot",
+     "blight",
+     "difference",
+     "tell apart",
+     "distinguish",
+     "rectangular"
+    ]
+   },
+   "question": {
+    "es": "¿Cómo distingo la mancha gris del tizón?",
+    "en": "How do I tell gray leaf spot from leaf blight?"
+   },
+   "answer": {
+    "es": "La mancha gris forma lesiones angostas y rectangulares de hasta 5 cm, café claro que luego se vuelven grises, limitadas por las nervaduras. El tizón forma lesiones elípticas más largas (2,5 a 15 cm), gris verdoso a café claro.",
+    "en": "Gray leaf spot forms narrow rectangular lesions up to 5 cm, light tan turning gray, bounded by the leaf veins. Northern leaf blight forms longer elliptical lesions (2.5 to 15 cm), gray-green to tan."
+   },
+   "sources": [
+    "cpn_gls",
+    "cpn_nclb"
+   ]
+  },
+  {
+   "id": "armyworm_identify",
+   "label": "dano_insectos",
+   "keywords": {
+    "es": [
+     "cogollero",
+     "gusano",
+     "larva",
+     "insecto",
+     "oruga",
+     "reconozco",
+     "reconocer",
+     "que es"
+    ],
+    "en": [
+     "armyworm",
+     "worm",
+     "larva",
+     "caterpillar",
+     "insect",
+     "recognize",
+     "what is"
+    ]
+   },
+   "question": {
+    "es": "¿Qué es el cogollero y cómo lo reconozco?",
+    "en": "What is the fall armyworm and how do I recognize it?"
+   },
+   "answer": {
+    "es": "El cogollero (Spodoptera frugiperda) es la larva de una polilla. Las larvas pequeñas raspan la hoja y las grandes hacen agujeros irregulares en el cogollo. Se reconoce por una Y invertida clara en la cabeza y cuatro puntos oscuros en cuadrado cerca del final del cuerpo.",
+    "en": "The fall armyworm (Spodoptera frugiperda) is a moth larva. Small larvae scrape the leaf and larger ones chew irregular holes in the whorl. Look for a pale inverted Y on the head and four dark dots in a square near the end of the body."
+   },
+   "sources": [
+    "inia_faw",
+    "isu_faw"
+   ]
+  },
+  {
+   "id": "blight_identify",
+   "label": "tizon_foliar",
+   "keywords": {
+    "es": [
+     "tizon",
+     "tizon foliar",
+     "que es",
+     "reconocer",
+     "reconozco",
+     "sintomas",
+     "se ve"
+    ],
+    "en": [
+     "blight",
+     "leaf blight",
+     "northern leaf blight",
+     "what is",
+     "recognize",
+     "symptoms",
+     "look"
+    ]
+   },
+   "question": {
+    "es": "¿Qué es el tizón foliar?",
+    "en": "What is northern leaf blight?"
+   },
+   "answer": {
+    "es": "Es una enfermedad causada por el hongo Setosphaeria turcica (Exserohilum turcicum). Forma lesiones elípticas largas, de 2,5 a 15 cm, primero gris verdoso y luego gris claro o café claro, que empiezan en las hojas bajas. Con humedad se cubren de esporas gris oscuro y en casos graves matan hojas enteras.",
+    "en": "It is a disease caused by the fungus Setosphaeria turcica (Exserohilum turcicum). It forms long elliptical lesions, 2.5 to 15 cm, gray-green at first and later pale gray or tan, starting on lower leaves. In moist weather they turn dark gray with spores, and severe cases kill whole leaves."
+   },
+   "sources": [
+    "cpn_nclb"
+   ]
+  },
+  {
+   "id": "gray_identify",
+   "label": "mancha_gris",
+   "keywords": {
+    "es": [
+     "mancha gris",
+     "que es",
+     "reconocer",
+     "reconozco",
+     "sintomas",
+     "se ve",
+     "cercospora"
+    ],
+    "en": [
+     "gray leaf spot",
+     "what is",
+     "recognize",
+     "symptoms",
+     "look",
+     "cercospora"
+    ]
+   },
+   "question": {
+    "es": "¿Qué es la mancha gris?",
+    "en": "What is gray leaf spot?"
+   },
+   "answer": {
+    "es": "Es una enfermedad causada por el hongo Cercospora zeae-maydis. Forma lesiones angostas y rectangulares de hasta 5 cm, café claro que luego se vuelven grises, limitadas por las nervaduras. Suele aparecer en las hojas bajas 2 a 3 semanas antes del panojamiento, con clima cálido y muy húmedo.",
+    "en": "It is a disease caused by the fungus Cercospora zeae-maydis. It forms narrow rectangular lesions up to 5 cm, light tan turning gray, bounded by the leaf veins. It usually shows on lower leaves 2 to 3 weeks before tasseling, in warm, very humid weather."
+   },
+   "sources": [
+    "cpn_gls"
+   ]
+  },
+  {
+   "id": "healthy_look",
+   "label": "sana",
+   "keywords": {
+    "es": [
+     "sana",
+     "sano",
+     "saludable",
+     "hoja sana",
+     "normal",
+     "bien"
+    ],
+    "en": [
+     "healthy",
+     "normal",
+     "fine",
+     "good"
+    ]
+   },
+   "question": {
+    "es": "¿Cómo se ve una hoja de maíz sana?",
+    "en": "What does a healthy corn leaf look like?"
+   },
+   "answer": {
+    "es": "Una hoja sana es verde y uniforme, sin pústulas, lesiones ni perforaciones. Si ves hojas amarillas sin manchas, esta app no diagnostica esa causa: consúltalo con tu agrónomo.",
+    "en": "A healthy leaf is evenly green, with no pustules, lesions or holes. If you see yellowing without spots, this app cannot diagnose that cause: ask your agronomist."
+   },
+   "sources": [
+    "app"
+   ]
+  },
+  {
+   "id": "rust_cause",
+   "label": "roya_comun",
+   "keywords": {
+    "es": [
+     "roya",
+     "por que",
+     "causa",
+     "aparece",
+     "origen",
+     "sale"
+    ],
+    "en": [
+     "rust",
+     "why",
+     "cause",
+     "appear",
+     "origin"
+    ]
+   },
+   "question": {
+    "es": "¿Por qué aparece la roya?",
+    "en": "Why does rust appear?"
+   },
+   "answer": {
+    "es": "La causa el hongo Puccinia sorghi. Lo favorecen temperaturas frescas, de unos 16 a 23 °C, con humedad relativa alta durante varios días. En esas condiciones las pústulas aparecen unos 7 días después de la infección.",
+    "en": "It is caused by the fungus Puccinia sorghi. Prolonged cool temperatures, about 16 to 23 °C, with high relative humidity favor it. Under those conditions pustules appear about 7 days after infection."
+   },
+   "sources": [
+    "osu_rust",
+    "cpn_rust"
+   ]
+  },
+  {
+   "id": "rust_spread",
+   "label": "roya_comun",
+   "keywords": {
+    "es": [
+     "roya",
+     "contagia",
+     "contagio",
+     "propaga",
+     "otras plantas",
+     "vecino",
+     "se pasa"
+    ],
+    "en": [
+     "rust",
+     "spread",
+     "contagious",
+     "other plants",
+     "neighbor"
+    ]
+   },
+   "question": {
+    "es": "¿La roya se contagia a otras plantas?",
+    "en": "Does rust spread to other plants?"
+   },
+   "answer": {
+    "es": "Sí. El viento lleva las esporas de hoja a hoja, entre plantas y entre chacras, incluso desde zonas lejanas. Si hay alertas en tu zona, revisa tus plantas con más frecuencia.",
+    "en": "Yes. Wind carries the spores between leaves, plants and fields, even from distant regions. If there are alerts in your zone, check your plants more often."
+   },
+   "sources": [
+    "osu_rust"
+   ]
+  },
+  {
+   "id": "blight_weather",
+   "label": "tizon_foliar",
+   "keywords": {
+    "es": [
+     "tizon",
+     "clima",
+     "humedad",
+     "lluvia",
+     "temperatura",
+     "favorece",
+     "cuando"
+    ],
+    "en": [
+     "blight",
+     "weather",
+     "humidity",
+     "rain",
+     "temperature",
+     "favor",
+     "when"
+    ]
+   },
+   "question": {
+    "es": "¿Qué clima favorece al tizón foliar?",
+    "en": "What weather favors leaf blight?"
+   },
+   "answer": {
+    "es": "Hojas mojadas por lluvia o rocío durante más de 6 horas y temperaturas moderadas de 18 a 27 °C. El hongo sobrevive en el rastrojo de maíz y sus esporas se dispersan con el viento y las salpicaduras de agua.",
+    "en": "Leaves wet from rain or dew for more than 6 hours and moderate temperatures of 18 to 27 °C. The fungus survives in corn residue and its spores spread by wind and splashing water."
+   },
+   "sources": [
+    "cpn_nclb"
+   ]
+  },
+  {
+   "id": "armyworm_when",
+   "label": "dano_insectos",
+   "keywords": {
+    "es": [
+     "cogollero",
+     "cuando",
+     "epoca",
+     "ataca",
+     "etapa",
+     "joven"
+    ],
+    "en": [
+     "armyworm",
+     "when",
+     "season",
+     "attack",
+     "stage",
+     "young"
+    ]
+   },
+   "question": {
+    "es": "¿Cuándo ataca más el cogollero?",
+    "en": "When does the fall armyworm attack most?"
+   },
+   "answer": {
+    "es": "La larva es la etapa que hace daño y dura de 17 a 32 días. Se alimenta del cogollo y de las flores, y el daño es mayor cuando no llueve. Empieza a revisar cuando la planta mide unos 15 cm.",
+    "en": "The larva is the damaging stage and lasts 17 to 32 days. It feeds on the whorl and flowers, and damage is worse when it does not rain. Start scouting when plants are about 15 cm tall."
+   },
+   "sources": [
+    "inia_faw"
+   ]
+  },
+  {
+   "id": "rust_treat",
+   "label": "roya_comun",
+   "keywords": {
+    "es": [
+     "roya",
+     "que hago",
+     "tratar",
+     "tratamiento",
+     "curar",
+     "controlar",
+     "tiene roya"
+    ],
+    "en": [
+     "rust",
+     "what do i do",
+     "treat",
+     "treatment",
+     "cure",
+     "control"
+    ]
+   },
+   "question": {
+    "es": "¿Qué hago si mi maíz tiene roya?",
+    "en": "What do I do if my corn has rust?"
+   },
+   "answer": {
+    "es": "En maíz amarillo pocas veces hace falta fungicida, y la mayoría de híbridos tiene algo de resistencia. Puede justificarse si hay mucha roya en las hojas bajas antes de la floración y el clima sigue fresco y húmedo. Consulta a tu agrónomo y usa un producto registrado para roya. Con Seguimiento compruebas si funcionó.",
+    "en": "Field corn rarely needs a fungicide, and most hybrids have some resistance. It may be justified if rust is heavy on lower leaves before silking and the weather stays cool and wet. Ask your agronomist and use a product labeled for rust. Use Follow-up to check whether it worked."
+   },
+   "sources": [
+    "osu_rust",
+    "cpn_rust"
+   ]
+  },
+  {
+   "id": "fungicide_when",
+   "label": null,
+   "keywords": {
+    "es": [
+     "fungicida",
+     "cuando",
+     "aplicar",
+     "aplico",
+     "fumigar",
+     "fumigo"
+    ],
+    "en": [
+     "fungicide",
+     "when",
+     "apply",
+     "spray"
+    ]
+   },
+   "question": {
+    "es": "¿Cuándo conviene aplicar fungicida?",
+    "en": "When should I apply a fungicide?"
+   },
+   "answer": {
+    "es": "Revisa la chacra justo antes del panojamiento: es cuando mejor se ve la presión de enfermedad. Pesan la resistencia del híbrido, el clima y si siembras maíz sobre maíz, porque muchos hongos sobreviven en el rastrojo. El producto y la dosis deben venir de tu agrónomo y de la etiqueta.",
+    "en": "Scout the field right before tasseling: that is when disease pressure is easiest to judge. Hybrid resistance, weather and corn following corn all matter, since many fungi survive in residue. Product and dose should come from your agronomist and the label."
+   },
+   "sources": [
+    "isu_fungicide",
+    "osu_rust"
+   ]
+  },
+  {
+   "id": "armyworm_control",
+   "label": "dano_insectos",
+   "keywords": {
+    "es": [
+     "cogollero",
+     "controlar",
+     "control",
+     "matar",
+     "eliminar",
+     "que hago",
+     "tratar"
+    ],
+    "en": [
+     "armyworm",
+     "control",
+     "kill",
+     "what do i do",
+     "treat"
+    ]
+   },
+   "question": {
+    "es": "¿Cómo controlo el cogollero?",
+    "en": "How do I control the fall armyworm?"
+   },
+   "answer": {
+    "es": "Muestrea 100 plantas por hectárea: entra 10 m desde una esquina, revisa 10 plantas seguidas y avanza en zigzag. Si 20 de cada 100 tienen daño, aplica control. Bacillus thuringiensis dirigido al cogollo da buenos resultados. No fumigues por calendario sin evaluar: matas a los insectos benéficos.",
+    "en": "Sample 100 plants per hectare: walk 10 m in from a corner, check 10 plants in a row and move on in a zigzag. If 20 of every 100 show damage, apply control. Bacillus thuringiensis aimed at the whorl works well. Do not spray on a calendar without scouting: it kills beneficial insects."
+   },
+   "sources": [
+    "inia_faw"
+   ]
+  },
+  {
+   "id": "armyworm_bio",
+   "label": "dano_insectos",
+   "keywords": {
+    "es": [
+     "cogollero",
+     "biologico",
+     "natural",
+     "organico",
+     "sin quimicos",
+     "enemigos"
+    ],
+    "en": [
+     "armyworm",
+     "biological",
+     "natural",
+     "organic",
+     "no chemicals",
+     "enemies"
+    ]
+   },
+   "question": {
+    "es": "¿Hay control biológico para el cogollero?",
+    "en": "Is there biological control for the armyworm?"
+   },
+   "answer": {
+    "es": "Sí. Avispitas como Trichogramma y Telenomus parasitan sus huevos, y depredadores como las crisopas también ayudan; el INIA puede coordinar liberaciones. También hay bioinsecticidas a base de Bacillus thuringiensis o del virus de la poliedrosis nuclear, y opciones botánicas como el neem o el ají.",
+    "en": "Yes. Tiny wasps such as Trichogramma and Telenomus parasitize its eggs, and predators such as lacewings also help; INIA can arrange releases. There are also biopesticides based on Bacillus thuringiensis or nuclear polyhedrosis virus, and botanical options such as neem or hot pepper."
+   },
+   "sources": [
+    "inia_faw",
+    "fao_faw"
+   ]
+  },
+  {
+   "id": "treatment_failed",
+   "label": null,
+   "keywords": {
+    "es": [
+     "no funciona",
+     "no funciono",
+     "sigue",
+     "empeora",
+     "empeoro",
+     "no sirve",
+     "no mejora"
+    ],
+    "en": [
+     "not working",
+     "didn't work",
+     "worse",
+     "no improvement",
+     "still"
+    ]
+   },
+   "question": {
+    "es": "¿Qué hago si el tratamiento no funciona?",
+    "en": "What if the treatment does not work?"
+   },
+   "answer": {
+    "es": "Primero confirma el diagnóstico con tu agrónomo: otra enfermedad o plaga puede verse parecida. Revisa también el momento y la cobertura de la aplicación. Con Seguimiento mides si la enfermedad baja o sube con el tiempo.",
+    "en": "First confirm the diagnosis with your agronomist: another disease or pest may look similar. Also check the timing and coverage of the application. Use Follow-up to measure whether the disease goes down or up over time."
+   },
+   "sources": [
+    "app"
+   ]
+  },
+  {
+   "id": "rust_prevent",
+   "label": "roya_comun",
+   "keywords": {
+    "es": [
+     "roya",
+     "prevenir",
+     "prevengo",
+     "evitar",
+     "evito",
+     "prevencion"
+    ],
+    "en": [
+     "rust",
+     "prevent",
+     "avoid",
+     "prevention"
+    ]
+   },
+   "question": {
+    "es": "¿Cómo prevengo la roya?",
+    "en": "How do I prevent rust?"
+   },
+   "answer": {
+    "es": "La principal medida es sembrar híbridos resistentes: hay algunos muy resistentes y la mayoría tiene algo de resistencia. Las siembras tardías corren más riesgo. Revisa tus plantas cuando el clima esté fresco y húmedo o haya alertas en tu zona.",
+    "en": "The main measure is planting resistant hybrids: some are highly resistant and most have some resistance. Late-planted fields are at higher risk. Check your plants when the weather is cool and humid or there are alerts in your zone."
+   },
+   "sources": [
+    "osu_rust",
+    "cpn_rust"
+   ]
+  },
+  {
+   "id": "rotation",
+   "label": null,
+   "keywords": {
+    "es": [
+     "rotar",
+     "rotacion",
+     "rotar cultivos",
+     "otro cultivo",
+     "sirve"
+    ],
+    "en": [
+     "rotate",
+     "rotation",
+     "crop rotation",
+     "other crop"
+    ]
+   },
+   "question": {
+    "es": "¿Sirve rotar cultivos?",
+    "en": "Does crop rotation help?"
+   },
+   "answer": {
+    "es": "Sí contra el tizón foliar y la mancha gris, porque sus hongos sobreviven en el rastrojo de maíz; la mancha gris suele ser peor en maíz sobre maíz. Contra la roya casi no ayuda: no sobrevive en el rastrojo y sus esporas llegan con el viento.",
+    "en": "Yes against northern leaf blight and gray leaf spot, because their fungi survive in corn residue; gray leaf spot is often worse in corn after corn. It barely helps against rust, which does not survive in residue and arrives with the wind."
+   },
+   "sources": [
+    "cpn_nclb",
+    "cpn_gls",
+    "osu_rust"
+   ]
+  },
+  {
+   "id": "residue",
+   "label": null,
+   "keywords": {
+    "es": [
+     "rastrojo",
+     "rastrojos",
+     "restos",
+     "cosecha",
+     "despues de cosechar",
+     "quemar"
+    ],
+    "en": [
+     "residue",
+     "stubble",
+     "harvest",
+     "after harvest",
+     "burn"
+    ]
+   },
+   "question": {
+    "es": "¿Qué hago con los rastrojos después de la cosecha?",
+    "en": "What do I do with residue after harvest?"
+   },
+   "answer": {
+    "es": "Incorporarlo al suelo acelera su descomposición y reduce los hongos del tizón y la mancha gris para la siguiente campaña. Ayuda, pero no basta sola: combínalo con rotación e híbridos resistentes.",
+    "en": "Working it into the soil speeds up decomposition and reduces blight and gray leaf spot fungi for the next season. It helps but is not enough alone: combine it with rotation and resistant hybrids."
+   },
+   "sources": [
+    "osu_tillage",
+    "cpn_nclb"
+   ]
+  },
+  {
+   "id": "scouting",
+   "label": null,
+   "keywords": {
+    "es": [
+     "cada cuanto",
+     "revisar",
+     "reviso",
+     "frecuencia",
+     "monitorear",
+     "monitoreo",
+     "inspeccionar"
+    ],
+    "en": [
+     "how often",
+     "scout",
+     "check",
+     "frequency",
+     "monitor",
+     "inspect"
+    ]
+   },
+   "question": {
+    "es": "¿Cada cuánto debo revisar mis plantas?",
+    "en": "How often should I check my plants?"
+   },
+   "answer": {
+    "es": "Para el cogollero, desde que la planta mide 15 cm: 100 plantas por hectárea, recorriendo la chacra en zigzag. Para los hongos, revisa con atención justo antes del panojamiento. Revisa más seguido con clima húmedo o si hay alertas en tu zona.",
+    "en": "For armyworm, from when plants are 15 cm tall: 100 plants per hectare, walking the field in a zigzag. For fungal diseases, scout carefully right before tasseling. Check more often in humid weather or when there are alerts in your zone."
+   },
+   "sources": [
+    "inia_faw",
+    "isu_fungicide"
+   ]
+  },
+  {
+   "id": "good_photo",
+   "label": null,
+   "keywords": {
+    "es": [
+     "foto",
+     "fotografia",
+     "tomar",
+     "buena foto",
+     "camara",
+     "imagen"
+    ],
+    "en": [
+     "photo",
+     "picture",
+     "take",
+     "good photo",
+     "camera",
+     "image"
+    ]
+   },
+   "question": {
+    "es": "¿Cómo tomo una buena foto de la hoja?",
+    "en": "How do I take a good leaf photo?"
+   },
+   "answer": {
+    "es": "Fotografía una sola hoja, de cerca, ocupando casi todo el encuadre. Usa luz natural sin sombras fuertes, enfoca bien y muestra la cara de la hoja donde están los síntomas.",
+    "en": "Photograph a single leaf, close up, filling most of the frame. Use natural light without strong shadows, keep it in focus and show the side with the symptoms."
+   },
+   "sources": [
+    "app"
+   ]
+  },
+  {
+   "id": "uncertain",
+   "label": null,
+   "keywords": {
+    "es": [
+     "incierto",
+     "porcentaje bajo",
+     "seguro",
+     "confianza",
+     "no esta seguro",
+     "duda"
+    ],
+    "en": [
+     "uncertain",
+     "low percentage",
+     "sure",
+     "confidence",
+     "not sure",
+     "doubt"
+    ]
+   },
+   "question": {
+    "es": "¿Qué significa \"Incierto\" o un porcentaje bajo?",
+    "en": "What does \"Uncertain\" or a low percentage mean?"
+   },
+   "answer": {
+    "es": "Que el modelo no está seguro (menos de 60% de confianza). Toma otra foto con mejor luz o de otra hoja afectada. Si sigue saliendo incierto, muéstrale la planta a tu agrónomo.",
+    "en": "The model is not confident (below 60%). Take another photo in better light or of another affected leaf. If it is still uncertain, show the plant to your agronomist."
+   },
+   "sources": [
+    "app"
+   ]
+  }
+ ]
+}

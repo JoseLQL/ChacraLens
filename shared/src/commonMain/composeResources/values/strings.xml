@@ -1,0 +1,156 @@
+<resources>
+    <string name="app_name">ChacraLens</string>
+    <string name="tab_analyze">Analyze</string>
+    <string name="tab_history">History</string>
+    <string name="tab_guide">Guide</string>
+    <string name="action_back">Back</string>
+    <string name="action_ok">OK</string>
+
+    <string name="analyze_title">What does your corn have?</string>
+    <string name="analyze_subtitle">Take a close photo of a single leaf in good light. Works offline.</string>
+    <string name="analyze_take_photo">Take photo</string>
+    <string name="analyze_pick_gallery">Choose from gallery</string>
+    <string name="analyze_try_sample">Try a sample</string>
+    <string name="analyze_running">Analyzing leaf…</string>
+    <string name="analyze_error">Could not analyze the image: %1$s</string>
+    <string name="analyze_picker_soon">Camera and gallery arrive in the next build. Use a sample for now.</string>
+
+    <string name="result_title">Result</string>
+    <string name="result_empty">No diagnosis yet. Go to Analyze and pick a photo.</string>
+    <string name="result_not_a_leaf">No corn leaf detected. Try another photo of a single leaf.</string>
+    <string name="result_uncertain">Uncertain result. Retake the photo with better light and closer to the leaf.</string>
+    <string name="result_probabilities">All classes</string>
+    <string name="result_symptoms">Symptoms</string>
+    <string name="result_treatment">Treatment</string>
+    <string name="result_prevention">Prevention</string>
+    <string name="result_save">Save</string>
+    <string name="result_follow_up">Check treatment in 7 days</string>
+    <string name="result_inference_time">On-device inference: %1$s ms</string>
+    <string name="severity_high">High severity</string>
+    <string name="severity_moderate">Moderate severity</string>
+    <string name="severity_healthy">Healthy</string>
+    <string name="severity_unknown">Check again</string>
+
+    <string name="history_title">History</string>
+    <string name="history_empty">Your saved analyses will appear here, with their sync status and before/after comparisons.</string>
+
+    <string name="guide_title">Disease guide</string>
+    <string name="guide_subtitle">Learn to recognize them even without a sick leaf at hand.</string>
+    <string name="guide_disclaimer">Informational only. Not a substitute for an agronomist.</string>
+
+
+    <string name="disease_insect_damage">Insect damage</string>
+    <string name="disease_insect_damage_sci">Spodoptera frugiperda (fall armyworm)</string>
+    <string name="disease_insect_damage_short">Holes and ragged, eaten leaves</string>
+    <string name="disease_insect_damage_symptoms">Scraped leaves and irregular holes in the whorl; large larvae can destroy it.</string>
+    <string name="disease_insect_damage_treatment">Sample 100 plants per hectare; if 20 of every 100 show damage, apply Bacillus thuringiensis to the whorl or a product specific to this pest. Do not spray on a calendar.</string>
+    <string name="disease_insect_damage_prevention">Scout from when plants are 15 cm tall, rotate crops, plow deep and control weeds. Protect its natural enemies.</string>
+
+    <string name="disease_gray_leaf_spot">Gray leaf spot</string>
+    <string name="disease_gray_leaf_spot_sci">Cercospora zeae-maydis</string>
+    <string name="disease_gray_leaf_spot_short">Rectangular gray lesions</string>
+    <string name="disease_gray_leaf_spot_symptoms">Narrow rectangular lesions up to 5 cm, light tan turning gray, bounded by the leaf veins.</string>
+    <string name="disease_gray_leaf_spot_treatment">A foliar fungicide labeled for gray leaf spot if the disease advances around tasseling, especially in susceptible hybrids. Dose from your agronomist and the label.</string>
+    <string name="disease_gray_leaf_spot_prevention">Resistant hybrids, crop rotation and working residue into the soil: the fungus survives in it.</string>
+
+    <string name="disease_not_a_leaf">Not a leaf</string>
+    <string name="disease_not_a_leaf_sci">—</string>
+    <string name="disease_not_a_leaf_short">The photo does not show a corn leaf</string>
+    <string name="disease_not_a_leaf_symptoms">—</string>
+    <string name="disease_not_a_leaf_treatment">—</string>
+    <string name="disease_not_a_leaf_prevention">Photograph one leaf, close, filling the frame.</string>
+
+    <string name="disease_common_rust">Common rust</string>
+    <string name="disease_common_rust_sci">Puccinia sorghi</string>
+    <string name="disease_common_rust_short">Small reddish-brown pustules</string>
+    <string name="disease_common_rust_symptoms">Small (under 6 mm) reddish-brown pustules on both sides of the leaf.</string>
+    <string name="disease_common_rust_treatment">A fungicide is rarely needed. It may be justified if rust is heavy on lower leaves before silking in cool, wet weather. Dose from your agronomist.</string>
+    <string name="disease_common_rust_prevention">Resistant hybrids. Late-planted fields are at higher risk; scout more in cool, humid weather.</string>
+
+    <string name="disease_healthy">Healthy</string>
+    <string name="disease_healthy_sci">—</string>
+    <string name="disease_healthy_short">Uniform green, no lesions</string>
+    <string name="disease_healthy_symptoms">No visible lesions.</string>
+    <string name="disease_healthy_treatment">No treatment needed.</string>
+    <string name="disease_healthy_prevention">Keep scouting weekly, especially after rain.</string>
+
+    <string name="disease_leaf_blight">Leaf blight</string>
+    <string name="disease_leaf_blight_sci">Exserohilum turcicum</string>
+    <string name="disease_leaf_blight_short">Long gray-green cigar-shaped lesions</string>
+    <string name="disease_leaf_blight_symptoms">Elliptical lesions 2.5 to 15 cm long, gray-green at first, then pale gray or tan. They start on lower leaves.</string>
+    <string name="disease_leaf_blight_treatment">A foliar fungicide labeled for leaf blight if the disease advances around tasseling, especially in susceptible hybrids. Dose from your agronomist and the label.</string>
+    <string name="disease_leaf_blight_prevention">Resistant hybrids, rotation and working residue into the soil: the fungus survives in it.</string>
+
+    <!-- Phase 3 -->
+    <string name="analyze_choose_file">Choose an image file</string>
+    <string name="analyze_recent">Recent analyses</string>
+    <string name="result_saved">Saved</string>
+    <string name="history_count">%1$s analyses</string>
+    <string name="sync_local">On this device</string>
+    <string name="sync_pending">Pending sync</string>
+    <string name="sync_synced">Synced</string>
+    <string name="sync_failed">Sync failed</string>
+
+    <!-- Phase 4 -->
+    <string name="result_heatmap_show">Show heatmap</string>
+    <string name="result_heatmap_hide">Hide heatmap</string>
+    <string name="result_heatmap_loading">Computing…</string>
+    <string name="result_heatmap_hint">Red areas influenced the diagnosis the most (occlusion analysis, computed on the device).</string>
+
+    <!-- Phase 5 -->
+    <string name="result_follow_up_scheduled">Follow-up scheduled</string>
+    <string name="follow_up_due_in">Follow-up photo in %1$s days</string>
+    <string name="follow_up_due_today">Follow-up photo due today</string>
+    <string name="outcome_title">Before and after treatment</string>
+    <string name="outcome_improving">Treatment is working (−%1$s points)</string>
+    <string name="outcome_stable">No clear change yet. Keep watching.</string>
+    <string name="outcome_worsening">Getting worse (+%1$s points). Talk to your agronomist.</string>
+
+    <!-- Phase 6 -->
+    <string name="history_filter_all">All</string>
+    <string name="history_no_match">No analyses for this filter.</string>
+    <string name="history_uncertain">Uncertain</string>
+    <string name="tab_follow_up">Follow-up</string>
+    <string name="follow_up_title">Treatment follow-up</string>
+    <string name="follow_up_intro">Check whether a treatment works. After a diagnosis, tap “Check treatment in 7 days”, then photograph the same plant again here.</string>
+    <string name="follow_up_pending">Waiting for a control photo</string>
+    <string name="follow_up_results">Before and after</string>
+    <string name="follow_up_empty">No follow-ups yet. Diagnose a sick leaf and tap “Check treatment in 7 days”.</string>
+    <string name="result_follow_up_hint">We will remind you in the Follow-up tab to photograph this plant again and compare.</string>
+
+    <!-- Assistant -->
+    <string name="assistant_lang">en</string>
+    <string name="tab_assistant">Assistant</string>
+    <string name="assistant_title">Offline assistant</string>
+    <string name="assistant_intro">Answers without internet, only from curated content bundled in the app. It never gives doses: ask your agronomist.</string>
+    <string name="assistant_context">Your latest diagnosis: %1$s</string>
+    <string name="assistant_suggestions">Suggested questions</string>
+    <string name="assistant_hint">Ask about corn diseases…</string>
+    <string name="assistant_send">Send</string>
+    <string name="disease_insect_damage_source">INIA Peru (2020); Iowa State University</string>
+    <string name="disease_gray_leaf_spot_source">Crop Protection Network (2018); Iowa State University (2007)</string>
+    <string name="disease_not_a_leaf_source">ChacraLens</string>
+    <string name="disease_common_rust_source">Ohio State University (2016); Crop Protection Network (2018)</string>
+    <string name="disease_healthy_source">ChacraLens</string>
+    <string name="disease_leaf_blight_source">Crop Protection Network (2018); Iowa State University (2007)</string>
+    <string name="assistant_source">Source: %1$s</string>
+    <string name="guide_source">Source: %1$s</string>
+    <string name="tab_settings">Settings</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_farm">My farm</string>
+    <string name="settings_farm_code">Farm code</string>
+    <string name="settings_farm_code_hint">Use the same code on your phone and on the agronomist\'s computer to see the same analyses.</string>
+    <string name="settings_cloud">Cloud</string>
+    <string name="settings_cloud_not_configured">Cloud sync is not configured (no Supabase keys). The app works fully offline and everything stays on this device.</string>
+    <string name="settings_cloud_pending">Analyses waiting to sync: %1$s</string>
+    <string name="settings_cloud_last_sync">Last sync: %1$s</string>
+    <string name="settings_cloud_error">Last sync failed: %1$s</string>
+    <string name="settings_model">Model</string>
+    <string name="settings_model_version">Version</string>
+    <string name="settings_model_classes">Classes</string>
+    <string name="settings_model_offline">Works offline</string>
+    <string name="settings_yes">Yes</string>
+    <string name="settings_reset">Delete all data</string>
+    <string name="settings_reset_done">All local data was deleted.</string>
+    <string name="settings_cloud_auto">Syncs automatically every 30 seconds while the app is open.</string>
+</resources>

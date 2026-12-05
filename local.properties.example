@@ -1,0 +1,4 @@
+# Copy these two lines into local.properties to enable cloud sync and zone alerts.
+# Leave them empty (or omit them) to run the app 100% offline.
+SUPABASE_URL=
+SUPABASE_ANON_KEY=

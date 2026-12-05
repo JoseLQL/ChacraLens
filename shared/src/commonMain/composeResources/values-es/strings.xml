@@ -1,0 +1,156 @@
+<resources>
+    <string name="app_name">ChacraLens</string>
+    <string name="tab_analyze">Analizar</string>
+    <string name="tab_history">Historial</string>
+    <string name="tab_guide">Guía</string>
+    <string name="action_back">Volver</string>
+    <string name="action_ok">Entendido</string>
+
+    <string name="analyze_title">¿Qué tiene tu maíz?</string>
+    <string name="analyze_subtitle">Toma una foto de una sola hoja, de cerca y con buena luz. Funciona sin internet.</string>
+    <string name="analyze_take_photo">Tomar foto</string>
+    <string name="analyze_pick_gallery">Elegir de la galería</string>
+    <string name="analyze_try_sample">Probar con una muestra</string>
+    <string name="analyze_running">Analizando la hoja…</string>
+    <string name="analyze_error">No se pudo analizar la imagen: %1$s</string>
+    <string name="analyze_picker_soon">La cámara y la galería llegan en la próxima versión. Usa una muestra por ahora.</string>
+
+    <string name="result_title">Resultado</string>
+    <string name="result_empty">Todavía no hay diagnóstico. Ve a Analizar y elige una foto.</string>
+    <string name="result_not_a_leaf">No detectamos una hoja de maíz. Prueba con otra foto de una sola hoja.</string>
+    <string name="result_uncertain">Resultado incierto. Toma la foto otra vez con mejor luz y más cerca de la hoja.</string>
+    <string name="result_probabilities">Todas las clases</string>
+    <string name="result_symptoms">Síntomas</string>
+    <string name="result_treatment">Tratamiento</string>
+    <string name="result_prevention">Prevención</string>
+    <string name="result_save">Guardar</string>
+    <string name="result_follow_up">Comprobar tratamiento en 7 días</string>
+    <string name="result_inference_time">Inferencia en el dispositivo: %1$s ms</string>
+    <string name="severity_high">Severidad alta</string>
+    <string name="severity_moderate">Severidad media</string>
+    <string name="severity_healthy">Sana</string>
+    <string name="severity_unknown">Revisa de nuevo</string>
+
+    <string name="history_title">Historial</string>
+    <string name="history_empty">Aquí aparecerán tus análisis guardados, con su estado de sincronización y las comparaciones de antes y después.</string>
+
+    <string name="guide_title">Guía de enfermedades</string>
+    <string name="guide_subtitle">Aprende a reconocerlas aunque no tengas una hoja enferma a mano.</string>
+    <string name="guide_disclaimer">Información orientativa. No reemplaza a un ingeniero agrónomo.</string>
+
+
+    <string name="disease_insect_damage">Daño por insectos</string>
+    <string name="disease_insect_damage_sci">Spodoptera frugiperda (cogollero)</string>
+    <string name="disease_insect_damage_short">Hojas perforadas y raídas</string>
+    <string name="disease_insect_damage_symptoms">Hojas raspadas y agujeros irregulares en el cogollo; las larvas grandes pueden destruirlo.</string>
+    <string name="disease_insect_damage_treatment">Muestrea 100 plantas por hectárea; si 20 de cada 100 tienen daño, aplica Bacillus thuringiensis al cogollo o un producto específico para esta plaga. No fumigues por calendario.</string>
+    <string name="disease_insect_damage_prevention">Revisa desde que la planta mide 15 cm, rota cultivos, ara profundo y controla malezas. Cuida a sus enemigos naturales.</string>
+
+    <string name="disease_gray_leaf_spot">Mancha gris</string>
+    <string name="disease_gray_leaf_spot_sci">Cercospora zeae-maydis</string>
+    <string name="disease_gray_leaf_spot_short">Manchas rectangulares grises</string>
+    <string name="disease_gray_leaf_spot_symptoms">Lesiones angostas y rectangulares de hasta 5 cm, café claro y luego grises, limitadas por las nervaduras.</string>
+    <string name="disease_gray_leaf_spot_treatment">Fungicida foliar registrado para mancha gris si la enfermedad avanza cerca del panojamiento, sobre todo en híbridos susceptibles. La dosis, con tu agrónomo y la etiqueta.</string>
+    <string name="disease_gray_leaf_spot_prevention">Híbridos resistentes, rotación de cultivos e incorporación del rastrojo: el hongo sobrevive en él.</string>
+
+    <string name="disease_not_a_leaf">No es hoja</string>
+    <string name="disease_not_a_leaf_sci">—</string>
+    <string name="disease_not_a_leaf_short">La foto no muestra una hoja de maíz</string>
+    <string name="disease_not_a_leaf_symptoms">—</string>
+    <string name="disease_not_a_leaf_treatment">—</string>
+    <string name="disease_not_a_leaf_prevention">Fotografía una sola hoja, de cerca, ocupando todo el encuadre.</string>
+
+    <string name="disease_common_rust">Roya común</string>
+    <string name="disease_common_rust_sci">Puccinia sorghi</string>
+    <string name="disease_common_rust_short">Pústulas pequeñas café rojizo</string>
+    <string name="disease_common_rust_symptoms">Pústulas pequeñas (menos de 6 mm) color café rojizo en ambas caras de la hoja.</string>
+    <string name="disease_common_rust_treatment">Rara vez hace falta fungicida. Puede justificarse si hay mucha roya en hojas bajas antes de la floración con clima fresco y húmedo. La dosis, con tu agrónomo.</string>
+    <string name="disease_common_rust_prevention">Híbridos resistentes. Las siembras tardías corren más riesgo; revisa más cuando el clima esté fresco y húmedo.</string>
+
+    <string name="disease_healthy">Sana</string>
+    <string name="disease_healthy_sci">—</string>
+    <string name="disease_healthy_short">Verde uniforme, sin lesiones</string>
+    <string name="disease_healthy_symptoms">Sin lesiones visibles.</string>
+    <string name="disease_healthy_treatment">No necesita tratamiento.</string>
+    <string name="disease_healthy_prevention">Sigue monitoreando cada semana, sobre todo después de lluvias.</string>
+
+    <string name="disease_leaf_blight">Tizón foliar</string>
+    <string name="disease_leaf_blight_sci">Exserohilum turcicum</string>
+    <string name="disease_leaf_blight_short">Lesiones alargadas gris verdoso</string>
+    <string name="disease_leaf_blight_symptoms">Lesiones elípticas de 2,5 a 15 cm, primero gris verdoso y luego gris claro o café claro. Empiezan en las hojas bajas.</string>
+    <string name="disease_leaf_blight_treatment">Fungicida foliar registrado para tizón si la enfermedad avanza cerca del panojamiento, sobre todo en híbridos susceptibles. La dosis, con tu agrónomo y la etiqueta.</string>
+    <string name="disease_leaf_blight_prevention">Híbridos resistentes, rotación e incorporación del rastrojo: el hongo sobrevive en él.</string>
+
+    <!-- Phase 3 -->
+    <string name="analyze_choose_file">Elegir un archivo de imagen</string>
+    <string name="analyze_recent">Últimos análisis</string>
+    <string name="result_saved">Guardado</string>
+    <string name="history_count">%1$s análisis</string>
+    <string name="sync_local">En este dispositivo</string>
+    <string name="sync_pending">Pendiente</string>
+    <string name="sync_synced">Sincronizado</string>
+    <string name="sync_failed">Error al sincronizar</string>
+
+    <!-- Phase 4 -->
+    <string name="result_heatmap_show">Ver mapa de calor</string>
+    <string name="result_heatmap_hide">Ocultar mapa</string>
+    <string name="result_heatmap_loading">Calculando…</string>
+    <string name="result_heatmap_hint">Las zonas rojas son las que más influyeron en el diagnóstico (análisis por oclusión, calculado en el dispositivo).</string>
+
+    <!-- Phase 5 -->
+    <string name="result_follow_up_scheduled">Seguimiento programado</string>
+    <string name="follow_up_due_in">Foto de seguimiento en %1$s días</string>
+    <string name="follow_up_due_today">Foto de seguimiento: hoy</string>
+    <string name="outcome_title">Antes y después del tratamiento</string>
+    <string name="outcome_improving">El tratamiento está funcionando (−%1$s puntos)</string>
+    <string name="outcome_stable">Aún no hay un cambio claro. Sigue observando.</string>
+    <string name="outcome_worsening">Está empeorando (+%1$s puntos). Consulta a tu agrónomo.</string>
+
+    <!-- Phase 6 -->
+    <string name="history_filter_all">Todos</string>
+    <string name="history_no_match">No hay análisis con este filtro.</string>
+    <string name="history_uncertain">Incierto</string>
+    <string name="tab_follow_up">Seguimiento</string>
+    <string name="follow_up_title">Seguimiento del tratamiento</string>
+    <string name="follow_up_intro">Comprueba si el tratamiento funciona. Tras un diagnóstico, toca “Comprobar tratamiento en 7 días” y luego vuelve a fotografiar la misma planta aquí.</string>
+    <string name="follow_up_pending">Esperando foto de control</string>
+    <string name="follow_up_results">Antes y después</string>
+    <string name="follow_up_empty">Aún no hay seguimientos. Diagnostica una hoja enferma y toca “Comprobar tratamiento en 7 días”.</string>
+    <string name="result_follow_up_hint">Te lo recordaremos en la pestaña Seguimiento para que vuelvas a fotografiar esta planta y comparar.</string>
+
+    <!-- Assistant -->
+    <string name="assistant_lang">es</string>
+    <string name="tab_assistant">Asistente</string>
+    <string name="assistant_title">Asistente sin internet</string>
+    <string name="assistant_intro">Responde sin internet, solo con información curada que viene dentro de la app. Nunca da dosis: consulta a tu agrónomo.</string>
+    <string name="assistant_context">Tu último diagnóstico: %1$s</string>
+    <string name="assistant_suggestions">Preguntas sugeridas</string>
+    <string name="assistant_hint">Pregunta sobre enfermedades del maíz…</string>
+    <string name="assistant_send">Enviar</string>
+    <string name="disease_insect_damage_source">INIA Perú (2020); Iowa State University</string>
+    <string name="disease_gray_leaf_spot_source">Crop Protection Network (2018); Iowa State University (2007)</string>
+    <string name="disease_not_a_leaf_source">ChacraLens</string>
+    <string name="disease_common_rust_source">Ohio State University (2016); Crop Protection Network (2018)</string>
+    <string name="disease_healthy_source">ChacraLens</string>
+    <string name="disease_leaf_blight_source">Crop Protection Network (2018); Iowa State University (2007)</string>
+    <string name="assistant_source">Fuente: %1$s</string>
+    <string name="guide_source">Fuente: %1$s</string>
+    <string name="tab_settings">Ajustes</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_farm">Mi chacra</string>
+    <string name="settings_farm_code">Código de chacra</string>
+    <string name="settings_farm_code_hint">Usa el mismo código en tu celular y en la computadora del agrónomo para ver los mismos análisis.</string>
+    <string name="settings_cloud">Nube</string>
+    <string name="settings_cloud_not_configured">La sincronización no está configurada (faltan las claves de Supabase). La app funciona sin internet y todo queda en este equipo.</string>
+    <string name="settings_cloud_pending">Análisis por sincronizar: %1$s</string>
+    <string name="settings_cloud_last_sync">Última sincronización: %1$s</string>
+    <string name="settings_cloud_error">Falló la última sincronización: %1$s</string>
+    <string name="settings_model">Modelo</string>
+    <string name="settings_model_version">Versión</string>
+    <string name="settings_model_classes">Clases</string>
+    <string name="settings_model_offline">Funciona sin internet</string>
+    <string name="settings_yes">Sí</string>
+    <string name="settings_reset">Borrar todos los datos</string>
+    <string name="settings_reset_done">Se borraron todos los datos locales.</string>
+    <string name="settings_cloud_auto">Se sincroniza solo cada 30 segundos mientras la app está abierta.</string>
+</resources>
