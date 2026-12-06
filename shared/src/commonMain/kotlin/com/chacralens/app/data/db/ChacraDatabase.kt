@@ -57,7 +57,10 @@ class ChacraDatabase(
     private suspend fun openUnlocked(): SQLiteConnection {
         connection?.let { return it }
         val db = withContext(Dispatchers.Default) {
-            driver.open(path).also { db -> Schema.statements.forEach(db::execSQL) }
+            driver.open(path).also { db ->
+                Schema.statements.forEach(db::execSQL)
+                Schema.migrate(db)
+            }
         }
         connection = db
         onOpened(db)
@@ -92,6 +95,20 @@ class ChacraDatabase(
             )
             """,
         ).map { it.trimIndent() }
+
+        /** Version stored in SQLite's `user_version`; raise it with each data migration below. */
+        const val VERSION = 2
+
+        /**
+         * Data migrations between app versions.
+         * 2: farm codes became long and the cloud key became (farm_code, id), so every analysis is
+         *    uploaded again under the current code.
+         */
+        fun migrate(db: SQLiteConnection) {
+            val current = db.prepare("PRAGMA user_version").use { if (it.step()) it.getLong(0).toInt() else 0 }
+            if (current < 2) db.execSQL("UPDATE analyses SET sync_status = 'PENDING' WHERE sync_status = 'SYNCED'")
+            if (current < VERSION) db.execSQL("PRAGMA user_version = $VERSION")
+        }
     }
 }
 

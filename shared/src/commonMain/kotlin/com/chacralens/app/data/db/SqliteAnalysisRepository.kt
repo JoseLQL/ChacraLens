@@ -45,6 +45,10 @@ class SqliteAnalysisRepository(
         }
     }
 
+    override suspend fun markAllPending() {
+        db.write { conn -> conn.prepare("UPDATE analyses SET sync_status = 'PENDING'").use { it.step() } }
+    }
+
     override suspend fun deleteAll() {
         files.delete(IMAGES_DIR)
         db.write { conn ->

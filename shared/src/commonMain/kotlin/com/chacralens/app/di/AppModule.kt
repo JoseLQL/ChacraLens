@@ -104,7 +104,7 @@ val appModule: Module = module {
     factory { ObserveTreatmentOutcomesUseCase(get(), get()) }
     factory { ObserveFollowUpLinkUseCase(get(), get()) }
     factory { ObserveSettingsUseCase(get()) }
-    factory { UpdateFarmCodeUseCase(get(), get()) }
+    factory { UpdateFarmCodeUseCase(get(), get(), get()) }
     factory { ExplainDiagnosisUseCase(get()) }
 
     viewModel { AnalyzeViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get()) }

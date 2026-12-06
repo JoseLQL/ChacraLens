@@ -152,4 +152,5 @@
     <string name="settings_farm_code_save">Guardar código</string>
     <string name="settings_farm_code_saved">Código guardado. Los análisis con este código aparecerán en unos segundos.</string>
     <string name="settings_farm_code_invalid">Usa al menos 8 letras o números.</string>
+    <string name="settings_farm_code_active">Guardado. Este equipo usa este código.</string>
 </resources>

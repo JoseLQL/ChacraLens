@@ -21,6 +21,9 @@ interface AnalysisRepository {
     /** Changes the sync state of [id]. */
     suspend fun updateSyncStatus(id: String, status: SyncStatus)
 
+    /** Marks every analysis as waiting for upload (after the farm code changes). */
+    suspend fun markAllPending()
+
     /** Deletes every analysis and photo. */
     suspend fun deleteAll()
 }

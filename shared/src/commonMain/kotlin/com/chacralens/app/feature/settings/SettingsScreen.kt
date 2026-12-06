@@ -1,6 +1,11 @@
 package com.chacralens.app.feature.settings
 
 import androidx.compose.foundation.layout.Arrangement
+import chacralens.shared.generated.resources.settings_farm_code_active
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.layout.Row
 import com.chacralens.app.domain.model.FarmCode
 import chacralens.shared.generated.resources.settings_farm_code_saved
 import chacralens.shared.generated.resources.settings_farm_code_save
@@ -177,14 +182,30 @@ private fun FarmCodeEditor(savedCode: String, onSave: (String) -> Unit) {
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
-    Button(
-        onClick = {
-            onSave(code)
-            justSaved = true
-        },
-        enabled = changed && valid,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-    ) {
-        Text(stringResource(Res.string.settings_farm_code_save))
+    if (changed) {
+        Button(
+            onClick = {
+                onSave(code)
+                justSaved = true
+            },
+            enabled = valid,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Text(stringResource(Res.string.settings_farm_code_save))
+        }
+    } else {
+        // Nothing to save: say so instead of showing a disabled button that looks broken.
+        Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Text(
+                stringResource(Res.string.settings_farm_code_active),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
     }
 }

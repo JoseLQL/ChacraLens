@@ -4,14 +4,28 @@
 -- insert or read rows of that code. Farm codes are long and random (CHACRA-XXXX-XXXX).
 
 create table if not exists public.analyses (
-  id uuid primary key,
+  id uuid not null,
   farm_code text not null,
   label text not null,
   confidence real not null,
   created_at timestamptz not null,
   photo_path text,
-  device text not null            -- 'android' | 'desktop'
+  device text not null,           -- 'android' | 'desktop'
+  -- The same analysis can exist under two farm codes (after a device changes its code).
+  constraint analyses_pkey primary key (farm_code, id)
 );
+
+-- Upgrade from earlier versions, where the key was only (id).
+do $$
+begin
+  if exists (
+    select 1 from pg_constraint
+    where conname = 'analyses_pkey' and conrelid = 'public.analyses'::regclass and array_length(conkey, 1) = 1
+  ) then
+    alter table public.analyses drop constraint analyses_pkey;
+    alter table public.analyses add constraint analyses_pkey primary key (farm_code, id);
+  end if;
+end $$;
 
 create index if not exists analyses_farm_code_created_at on public.analyses (farm_code, created_at desc);
 
