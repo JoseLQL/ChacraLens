@@ -6,6 +6,7 @@ import com.chacralens.app.data.db.SqliteFollowUpRepository.Companion.insertFollo
 import com.chacralens.app.data.db.SqliteSettingsRepository.Companion.writeSettings
 import com.chacralens.app.data.storage.FileStore
 import com.chacralens.app.domain.model.Analysis
+import com.chacralens.app.domain.model.FarmCode
 import com.chacralens.app.domain.model.FarmSettings
 import com.chacralens.app.domain.model.FollowUp
 import com.chacralens.app.domain.model.SyncStatus
@@ -64,7 +65,8 @@ class LegacyJsonImport(private val files: FileStore) {
             files.delete(FOLLOW_UPS)
         }
         readList(SETTINGS, LegacySettings.serializer())?.firstOrNull()?.let { record ->
-            if (record.farmCode.isNotBlank()) conn.transaction { conn.writeSettings(FarmSettings(record.farmCode)) }
+            // Old 4-digit codes are guessable: keep the random code created when the database opened.
+            if (!FarmCode.needsNewCode(record.farmCode)) conn.transaction { conn.writeSettings(FarmSettings(record.farmCode)) }
             files.delete(SETTINGS)
         }
     }

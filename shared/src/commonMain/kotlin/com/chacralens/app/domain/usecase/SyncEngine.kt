@@ -35,6 +35,9 @@ class SyncEngine(
 ) {
     private val mutex = Mutex()
     private var autoSync: Job? = null
+
+    /** Set when a sync was requested while another one was running: it runs again right after. */
+    private var requestedAgain = false
     private val state = MutableStateFlow(SyncState(isConfigured = cloud.isConfigured))
 
     val isConfigured: Boolean get() = cloud.isConfigured
@@ -63,7 +66,11 @@ class SyncEngine(
 
     /** Runs one full sync. */
     suspend fun syncNow() {
-        if (!cloud.isConfigured || !mutex.tryLock()) return
+        if (!cloud.isConfigured) return
+        if (!mutex.tryLock()) {
+            requestedAgain = true
+            return
+        }
         try {
             state.update { it.copy(isSyncing = true, lastError = null) }
             val farm = settings.current()
@@ -98,6 +105,10 @@ class SyncEngine(
             }
         } finally {
             mutex.unlock()
+            if (requestedAgain) {
+                requestedAgain = false
+                requestSync()
+            }
         }
     }
 

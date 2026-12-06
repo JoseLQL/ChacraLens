@@ -10,7 +10,10 @@ import kotlinx.coroutines.flow.map
 class SqliteFollowUpRepository(private val db: ChacraDatabase) : FollowUpRepository {
 
     override fun observeAll(): Flow<List<FollowUp>> = db.changes.map {
-        db.read { conn -> conn.queryFollowUps("SELECT $COLUMNS FROM follow_ups ORDER BY due_at") }
+        db.read { conn -> conn.queryFollowUps(
+            "SELECT $COLUMNS FROM follow_ups WHERE baseline_id IN " +
+                "(SELECT id FROM analyses WHERE farm_code = ${ChacraDatabase.Schema.CURRENT_FARM}) ORDER BY due_at",
+        ) }
     }
 
     override suspend fun save(followUp: FollowUp) {

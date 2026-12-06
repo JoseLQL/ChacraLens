@@ -4,6 +4,7 @@ import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.SQLiteDriver
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
+import com.chacralens.app.domain.model.FarmCode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -76,7 +77,8 @@ class ChacraDatabase(
                 label TEXT NOT NULL,
                 confidence REAL NOT NULL,
                 probabilities TEXT NOT NULL,
-                sync_status TEXT NOT NULL
+                sync_status TEXT NOT NULL,
+                farm_code TEXT
             )
             """,
             "CREATE INDEX IF NOT EXISTS analyses_created_at ON analyses (created_at DESC)",
@@ -97,18 +99,58 @@ class ChacraDatabase(
         ).map { it.trimIndent() }
 
         /** Version stored in SQLite's `user_version`; raise it with each data migration below. */
-        const val VERSION = 2
+        const val VERSION = 3
+
+        /** SQL expression for the farm code in use; analyses and follow-ups are shown only for it. */
+        const val CURRENT_FARM = "(SELECT value FROM settings WHERE key = '$FARM_CODE_KEY')"
+
+        /** Key of the farm code row in `settings`. */
+        const val FARM_CODE_KEY = "farm_code"
 
         /**
-         * Data migrations between app versions.
+         * Runs on every open: makes sure a farm code exists, then applies data migrations.
          * 2: farm codes became long and the cloud key became (farm_code, id), so every analysis is
          *    uploaded again under the current code.
+         * 3: analyses belong to a farm code, so changing the code switches the visible history.
          */
         fun migrate(db: SQLiteConnection) {
+            ensureFarmCode(db)
             val current = db.prepare("PRAGMA user_version").use { if (it.step()) it.getLong(0).toInt() else 0 }
             if (current < 2) db.execSQL("UPDATE analyses SET sync_status = 'PENDING' WHERE sync_status = 'SYNCED'")
+            if (current < 3 && !hasFarmColumn(db)) db.execSQL("ALTER TABLE analyses ADD COLUMN farm_code TEXT")
+            // Rows without a code (older versions, or saved before a code existed) join the current farm.
+            db.execSQL("UPDATE analyses SET farm_code = $CURRENT_FARM WHERE farm_code IS NULL")
             if (current < VERSION) db.execSQL("PRAGMA user_version = $VERSION")
         }
+
+        /** Creates a random farm code, or replaces a short legacy one and moves its analyses to it. */
+        private fun ensureFarmCode(db: SQLiteConnection) {
+            val stored = db.prepare("SELECT value FROM settings WHERE key = ?").use { statement ->
+                statement.bindText(1, FARM_CODE_KEY)
+                if (statement.step()) statement.getText(0) else ""
+            }
+            if (!FarmCode.needsNewCode(stored)) return
+            val code = FarmCode.generate()
+            db.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)").use { statement ->
+                statement.bindText(1, FARM_CODE_KEY)
+                statement.bindText(2, code)
+                statement.step()
+            }
+            if (stored.isNotBlank() && hasFarmColumn(db)) {
+                db.prepare("UPDATE analyses SET farm_code = ? WHERE farm_code = ?").use { statement ->
+                    statement.bindText(1, code)
+                    statement.bindText(2, stored)
+                    statement.step()
+                }
+            }
+        }
+
+        private fun hasFarmColumn(db: SQLiteConnection): Boolean =
+            db.prepare("PRAGMA table_info(analyses)").use { statement ->
+                var found = false
+                while (statement.step()) if (statement.getText(1) == "farm_code") found = true
+                found
+            }
     }
 }
 

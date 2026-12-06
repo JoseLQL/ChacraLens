@@ -89,7 +89,9 @@ class SqliteRepositoriesJvmTest {
 
     @Test
     fun followUpsInsertAndComplete() = runTest {
-        val repository = SqliteFollowUpRepository(database())
+        val db = database()
+        SqliteAnalysisRepository(db, files).save(analysis("a", 1, DiseaseLabel.COMMON_RUST), byteArrayOf(1))
+        val repository = SqliteFollowUpRepository(db)
         repository.save(FollowUp("f", baselineId = "a", dueAtMillis = 10))
         repository.save(FollowUp("f", baselineId = "a", dueAtMillis = 10, followUpAnalysisId = "b"))
 
@@ -106,6 +108,23 @@ class SqliteRepositoriesJvmTest {
 
         repository.update { FarmSettings(farmCode = "MI-CHACRA") }
         assertEquals("MI-CHACRA", repository.observe().first().farmCode)
+    }
+
+    @Test
+    fun changingTheFarmCodeSwitchesTheVisibleHistory() = runTest {
+        val db = database()
+        val analyses = SqliteAnalysisRepository(db, files)
+        val settings = SqliteSettingsRepository(db)
+        val firstCode = settings.current().farmCode
+        analyses.save(analysis("mine", 1, DiseaseLabel.COMMON_RUST), byteArrayOf(1))
+
+        settings.update { FarmSettings(farmCode = "OTRA-CHACRA-2026") }
+        assertTrue(analyses.observeAll().first().isEmpty())
+        analyses.save(analysis("theirs", 2, DiseaseLabel.HEALTHY), byteArrayOf(2))
+        assertEquals(listOf("theirs"), analyses.observeAll().first().map { it.id })
+
+        settings.update { FarmSettings(farmCode = firstCode) }
+        assertEquals(listOf("mine"), analyses.observeAll().first().map { it.id })
     }
 
     @Test

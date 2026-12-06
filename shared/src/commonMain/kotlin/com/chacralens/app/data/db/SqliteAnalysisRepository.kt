@@ -21,7 +21,7 @@ class SqliteAnalysisRepository(
 ) : AnalysisRepository {
 
     override fun observeAll(): Flow<List<Analysis>> = db.changes.map {
-        db.read { conn -> conn.queryAnalyses("SELECT $COLUMNS FROM analyses ORDER BY created_at DESC") }
+        db.read { conn -> conn.queryAnalyses("SELECT $COLUMNS FROM analyses WHERE farm_code = ${ChacraDatabase.Schema.CURRENT_FARM} ORDER BY created_at DESC") }
     }
 
     override suspend fun save(analysis: Analysis, imageBytes: ByteArray) {
@@ -46,7 +46,9 @@ class SqliteAnalysisRepository(
     }
 
     override suspend fun markAllPending() {
-        db.write { conn -> conn.prepare("UPDATE analyses SET sync_status = 'PENDING'").use { it.step() } }
+        db.write { conn ->
+            conn.prepare("UPDATE analyses SET sync_status = 'PENDING' WHERE farm_code = ${ChacraDatabase.Schema.CURRENT_FARM}").use { it.step() }
+        }
     }
 
     override suspend fun deleteAll() {
@@ -63,11 +65,11 @@ class SqliteAnalysisRepository(
         const val IMAGES_DIR = "images"
         private const val COLUMNS = "id, created_at, probabilities, sync_status"
 
-        /** Inserts or replaces [analysis]; probabilities are kept in model output order. */
+        /** Inserts or replaces [analysis] in the current farm; probabilities are kept in model output order. */
         fun SQLiteConnection.insertAnalysis(analysis: Analysis) {
             prepare(
-                "INSERT OR REPLACE INTO analyses (id, created_at, label, confidence, probabilities, sync_status) " +
-                    "VALUES (?, ?, ?, ?, ?, ?)",
+                "INSERT OR REPLACE INTO analyses (id, created_at, label, confidence, probabilities, sync_status, farm_code) " +
+                    "VALUES (?, ?, ?, ?, ?, ?, ${ChacraDatabase.Schema.CURRENT_FARM})",
             ).use { statement ->
                 statement.bindText(1, analysis.id)
                 statement.bindLong(2, analysis.createdAtMillis)

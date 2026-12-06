@@ -31,7 +31,7 @@ class SqliteSettingsRepository(private val db: ChacraDatabase) : SettingsReposit
     }
 
     internal companion object {
-        private const val FARM_CODE = "farm_code"
+        private const val FARM_CODE = ChacraDatabase.Schema.FARM_CODE_KEY
 
         fun SQLiteConnection.writeSettings(settings: FarmSettings) {
             prepare("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)").use { statement ->

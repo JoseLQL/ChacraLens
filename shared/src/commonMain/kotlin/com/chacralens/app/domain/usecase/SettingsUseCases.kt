@@ -12,9 +12,10 @@ class ObserveSettingsUseCase(private val settings: SettingsRepository) {
 }
 
 /**
- * Saves the farm code typed by the user and syncs: this device's analyses are uploaded again under
- * the new code, and the analyses of other devices with that code come down. Returns `false`
- * (and saves nothing) when the code is too short.
+ * Switches the device to the farm code typed by the user, like changing account: History then shows
+ * that farm's analyses, which the sync brings down from the cloud. Analyses of the previous code stay
+ * on the device and come back when that code is used again. Returns `false` (and saves nothing)
+ * when the code is too short.
  */
 class UpdateFarmCodeUseCase(
     private val settings: SettingsRepository,
@@ -26,6 +27,7 @@ class UpdateFarmCodeUseCase(
         if (!FarmCode.isValid(code)) return false
         if (code == settings.current().farmCode) return true
         settings.update { it.copy(farmCode = code) }
+        // Upload whatever of the new farm is still pending on this device, then pull the rest.
         analyses.markAllPending()
         syncEngine.requestSync()
         return true
