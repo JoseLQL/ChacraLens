@@ -27,6 +27,19 @@ object FarmCode {
         return PREFIX + chars.take(GROUP).joinToString("") + "-" + chars.drop(GROUP).joinToString("")
     }
 
+    /** Shortest code a user may type: shorter codes are too easy to guess. */
+    const val MIN_LENGTH: Int = 8
+
+    /** Longest code a user may type. */
+    const val MAX_LENGTH: Int = 20
+
+    /** Upper case, only letters, digits and dashes, at most [MAX_LENGTH] characters. */
+    fun normalize(input: String): String =
+        input.uppercase().filter { it in 'A'..'Z' || it in '0'..'9' || it == '-' }.take(MAX_LENGTH)
+
+    /** `true` when [code] (already normalized) can be saved: enough letters or digits besides dashes. */
+    fun isValid(code: String): Boolean = code.count { it != '-' } >= MIN_LENGTH
+
     /** `true` when [code] is empty or a short legacy code that must be replaced. */
     fun needsNewCode(code: String): Boolean = code.isBlank() || Legacy.matches(code)
 }

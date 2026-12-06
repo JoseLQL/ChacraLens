@@ -1,5 +1,6 @@
 package com.chacralens.app.domain.usecase
 
+import com.chacralens.app.domain.model.FarmCode
 import com.chacralens.app.domain.model.FarmSettings
 import com.chacralens.app.domain.port.SettingsRepository
 import kotlinx.coroutines.flow.Flow
@@ -10,17 +11,15 @@ class ObserveSettingsUseCase(private val settings: SettingsRepository) {
 }
 
 /**
- * Changes the farm code (letters, digits and dashes, upper case, max 20) and syncs, so the
- * analyses of another device with the same code show up here.
+ * Saves the farm code typed by the user and syncs, so the analyses of another device with the
+ * same code show up here. Returns `false` (and saves nothing) when the code is too short.
  */
 class UpdateFarmCodeUseCase(private val settings: SettingsRepository, private val syncEngine: SyncEngine) {
-    suspend operator fun invoke(code: String) {
-        val clean = code.uppercase().filter { it.isLetterOrDigit() || it == '-' }.take(MAX_LENGTH)
-        settings.update { it.copy(farmCode = clean) }
+    suspend operator fun invoke(input: String): Boolean {
+        val code = FarmCode.normalize(input)
+        if (!FarmCode.isValid(code)) return false
+        settings.update { it.copy(farmCode = code) }
         syncEngine.requestSync()
-    }
-
-    private companion object {
-        const val MAX_LENGTH = 20
+        return true
     }
 }

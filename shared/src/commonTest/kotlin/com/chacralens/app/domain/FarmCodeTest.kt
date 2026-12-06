@@ -15,6 +15,14 @@ class FarmCodeTest {
     }
 
     @Test
+    fun typedCodesAreNormalizedAndNeedEightCharacters() {
+        assertEquals("CHACRA-K7Q3-9XZP", FarmCode.normalize(" chacra-k7q3-9xzp! "))
+        assertTrue(FarmCode.isValid("CHACRA-K7Q3-9XZP"))
+        assertFalse(FarmCode.isValid("ABC-123"))
+        assertFalse(FarmCode.isValid("--------"))
+    }
+
+    @Test
     fun legacyAndEmptyCodesAreReplaced() {
         assertTrue(FarmCode.needsNewCode(""))
         assertTrue(FarmCode.needsNewCode("CHACRA-7693"))

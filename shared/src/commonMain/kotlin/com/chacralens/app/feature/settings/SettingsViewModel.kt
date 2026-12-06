@@ -38,7 +38,8 @@ class SettingsViewModel(
     private val resetDone = MutableStateFlow(false)
     val isResetDone: StateFlow<Boolean> = resetDone.asStateFlow()
 
-    fun onFarmCodeChanged(code: String) {
+    /** Saves the code only when the user confirms it, never while typing. */
+    fun onFarmCodeSaved(code: String) {
         viewModelScope.launch { updateFarmCode(code) }
     }
 

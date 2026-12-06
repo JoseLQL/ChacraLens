@@ -25,7 +25,7 @@
     <string name="result_prevention">Prevención</string>
     <string name="result_save">Guardar</string>
     <string name="result_follow_up">Comprobar tratamiento en 7 días</string>
-    <string name="result_inference_time">Inferencia en el dispositivo: %1$s ms</string>
+    <string name="result_inference_time">Analizado en %1$s ms</string>
     <string name="severity_high">Severidad alta</string>
     <string name="severity_moderate">Severidad media</string>
     <string name="severity_healthy">Sana</string>
@@ -95,7 +95,7 @@
     <string name="result_heatmap_show">Ver mapa de calor</string>
     <string name="result_heatmap_hide">Ocultar mapa</string>
     <string name="result_heatmap_loading">Calculando…</string>
-    <string name="result_heatmap_hint">Las zonas rojas son las que más influyeron en el diagnóstico (análisis por oclusión, calculado en el dispositivo).</string>
+    <string name="result_heatmap_hint">Las zonas rojas son las que más influyeron en el diagnóstico.</string>
 
     <!-- Phase 5 -->
     <string name="result_follow_up_scheduled">Seguimiento programado</string>
@@ -121,8 +121,8 @@
     <!-- Assistant -->
     <string name="assistant_lang">es</string>
     <string name="tab_assistant">Asistente</string>
-    <string name="assistant_title">Asistente sin internet</string>
-    <string name="assistant_intro">Responde sin internet, solo con información curada que viene dentro de la app. Nunca da dosis: consulta a tu agrónomo.</string>
+    <string name="assistant_title">Asistente</string>
+    <string name="assistant_intro">Responde con información de fuentes agrícolas que viene dentro de la app. Nunca da dosis: consulta a tu agrónomo.</string>
     <string name="assistant_context">Tu último diagnóstico: %1$s</string>
     <string name="assistant_suggestions">Preguntas sugeridas</string>
     <string name="assistant_hint">Pregunta sobre enfermedades del maíz…</string>
@@ -149,4 +149,7 @@
     <string name="settings_reset_done">Se borraron todos los datos locales.</string>
     <string name="settings_cloud_auto">Se sincroniza solo cada 30 segundos mientras la app está abierta.</string>
     <string name="result_not_a_plant">Solo el %1$s de la foto tiene colores de planta: no parece una hoja. Toma una foto de cerca de una sola hoja de maíz.</string>
+    <string name="settings_farm_code_save">Guardar código</string>
+    <string name="settings_farm_code_saved">Código guardado. Los análisis con este código aparecerán en unos segundos.</string>
+    <string name="settings_farm_code_invalid">Usa al menos 8 letras o números.</string>
 </resources>

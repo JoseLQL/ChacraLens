@@ -25,7 +25,7 @@
     <string name="result_prevention">Prevention</string>
     <string name="result_save">Save</string>
     <string name="result_follow_up">Check treatment in 7 days</string>
-    <string name="result_inference_time">On-device inference: %1$s ms</string>
+    <string name="result_inference_time">Analyzed in %1$s ms</string>
     <string name="severity_high">High severity</string>
     <string name="severity_moderate">Moderate severity</string>
     <string name="severity_healthy">Healthy</string>
@@ -95,7 +95,7 @@
     <string name="result_heatmap_show">Show heatmap</string>
     <string name="result_heatmap_hide">Hide heatmap</string>
     <string name="result_heatmap_loading">Computing…</string>
-    <string name="result_heatmap_hint">Red areas influenced the diagnosis the most (occlusion analysis, computed on the device).</string>
+    <string name="result_heatmap_hint">Red areas influenced the diagnosis the most.</string>
 
     <!-- Phase 5 -->
     <string name="result_follow_up_scheduled">Follow-up scheduled</string>
@@ -121,8 +121,8 @@
     <!-- Assistant -->
     <string name="assistant_lang">en</string>
     <string name="tab_assistant">Assistant</string>
-    <string name="assistant_title">Offline assistant</string>
-    <string name="assistant_intro">Answers without internet, only from curated content bundled in the app. It never gives doses: ask your agronomist.</string>
+    <string name="assistant_title">Assistant</string>
+    <string name="assistant_intro">Answers from agricultural sources bundled in the app. It never gives doses: ask your agronomist.</string>
     <string name="assistant_context">Your latest diagnosis: %1$s</string>
     <string name="assistant_suggestions">Suggested questions</string>
     <string name="assistant_hint">Ask about corn diseases…</string>
@@ -149,4 +149,7 @@
     <string name="settings_reset_done">All local data was deleted.</string>
     <string name="settings_cloud_auto">Syncs automatically every 30 seconds while the app is open.</string>
     <string name="result_not_a_plant">Only %1$s of the photo has plant colors, so it does not look like a leaf. Take a close photo of a single corn leaf.</string>
+    <string name="settings_farm_code_save">Save code</string>
+    <string name="settings_farm_code_saved">Code saved. Analyses with this code will appear in a few seconds.</string>
+    <string name="settings_farm_code_invalid">Use at least 8 letters or numbers.</string>
 </resources>

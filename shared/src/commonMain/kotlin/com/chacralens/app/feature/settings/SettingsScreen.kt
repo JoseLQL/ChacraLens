@@ -1,6 +1,14 @@
 package com.chacralens.app.feature.settings
 
 import androidx.compose.foundation.layout.Arrangement
+import com.chacralens.app.domain.model.FarmCode
+import chacralens.shared.generated.resources.settings_farm_code_saved
+import chacralens.shared.generated.resources.settings_farm_code_save
+import chacralens.shared.generated.resources.settings_farm_code_invalid
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -54,7 +62,7 @@ fun SettingsRoute(viewModel: SettingsViewModel = koinViewModel()) {
         syncState = syncState,
         pendingCount = pendingCount,
         resetDone = resetDone,
-        onFarmCodeChanged = viewModel::onFarmCodeChanged,
+        onFarmCodeSaved = viewModel::onFarmCodeSaved,
         onReset = viewModel::onReset,
     )
 }
@@ -66,7 +74,7 @@ fun SettingsScreen(
     syncState: SyncState,
     pendingCount: Int,
     resetDone: Boolean,
-    onFarmCodeChanged: (String) -> Unit,
+    onFarmCodeSaved: (String) -> Unit,
     onReset: () -> Unit,
 ) {
     Column(
@@ -80,16 +88,7 @@ fun SettingsScreen(
             ScreenTitle(stringResource(Res.string.settings_title))
 
             SectionLabel(stringResource(Res.string.settings_farm))
-            ChacraCard {
-                OutlinedTextField(
-                    value = settings.farmCode,
-                    onValueChange = onFarmCodeChanged,
-                    label = { Text(stringResource(Res.string.settings_farm_code)) },
-                    supportingText = { Text(stringResource(Res.string.settings_farm_code_hint)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
+            ChacraCard { FarmCodeEditor(settings.farmCode, onFarmCodeSaved) }
 
             SectionLabel(stringResource(Res.string.settings_cloud))
             ChacraCard { CloudSection(syncState, pendingCount) }
@@ -142,4 +141,50 @@ private fun CloudSection(syncState: SyncState, pendingCount: Int) {
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+}
+
+/**
+ * The farm code is edited in a draft and only saved with the button, so a half-typed code never
+ * syncs. After saving, the stored code comes back through [savedCode] and the button turns off.
+ */
+@Composable
+private fun FarmCodeEditor(savedCode: String, onSave: (String) -> Unit) {
+    var draft by remember(savedCode) { mutableStateOf(savedCode) }
+    var justSaved by remember { mutableStateOf(false) }
+    val code = FarmCode.normalize(draft)
+    val valid = FarmCode.isValid(code)
+    val changed = code != savedCode
+
+    OutlinedTextField(
+        value = draft,
+        onValueChange = {
+            draft = FarmCode.normalize(it)
+            justSaved = false
+        },
+        label = { Text(stringResource(Res.string.settings_farm_code)) },
+        isError = changed && !valid,
+        supportingText = {
+            Text(
+                stringResource(
+                    when {
+                        changed && !valid -> Res.string.settings_farm_code_invalid
+                        justSaved -> Res.string.settings_farm_code_saved
+                        else -> Res.string.settings_farm_code_hint
+                    },
+                ),
+            )
+        },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    Button(
+        onClick = {
+            onSave(code)
+            justSaved = true
+        },
+        enabled = changed && valid,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+    ) {
+        Text(stringResource(Res.string.settings_farm_code_save))
+    }
 }

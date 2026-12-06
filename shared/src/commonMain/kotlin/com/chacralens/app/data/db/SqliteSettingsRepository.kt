@@ -5,6 +5,7 @@ import com.chacralens.app.domain.model.FarmCode
 import com.chacralens.app.domain.model.FarmSettings
 import com.chacralens.app.domain.port.SettingsRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
 /**
@@ -13,7 +14,8 @@ import kotlinx.coroutines.flow.map
  */
 class SqliteSettingsRepository(private val db: ChacraDatabase) : SettingsRepository {
 
-    override fun observe(): Flow<FarmSettings> = db.changes.map { db.read { conn -> conn.readSettings() } }
+    /** Always emits a usable code: the first read creates it if needed (even with no cloud configured). */
+    override fun observe(): Flow<FarmSettings> = db.changes.map { current() }.distinctUntilChanged()
 
     override suspend fun current(): FarmSettings {
         val stored = db.read { conn -> conn.readSettings() }
