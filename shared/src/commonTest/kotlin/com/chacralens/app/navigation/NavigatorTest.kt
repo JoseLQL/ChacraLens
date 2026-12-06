@@ -32,4 +32,18 @@ class NavigatorTest {
         navigator.navigate(Destination.Tab.GUIDE)
         assertEquals(listOf<Destination>(Destination.Tab.GUIDE), navigator.backStack.value)
     }
+
+    @Test
+    fun backFromAnotherTabGoesHomeThenLetsTheAppClose() {
+        val navigator = Navigator()
+        navigator.navigate(Destination.Tab.HISTORY)
+        navigator.navigate(Destination.Result)
+
+        assertTrue(navigator.back())
+        assertEquals(Destination.Tab.HISTORY, navigator.current)
+        assertTrue(navigator.back())
+        assertEquals(Destination.Tab.ANALYZE, navigator.current)
+        assertFalse(navigator.canGoBack)
+        assertFalse(navigator.back())
+    }
 }

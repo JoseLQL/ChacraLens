@@ -37,7 +37,7 @@ ChacraLens answers three questions with a photo, **without internet**:
 | 📖 | **Disease guide** with symptoms, treatment and prevention, also with sources. | Shared Kotlin |
 | 🗂️ | **History** with filters by disease, stored in **SQLite** on the device. | Shared Kotlin |
 | ☁️ | **Optional cloud sync** (Supabase): background backup every 30 s, and the same *farm code* on phone and desktop shows the same analyses on both. | Shared Kotlin (Ktor) |
-| 🌐 | English and Spanish UI; adaptive layout (bottom bar on phones, navigation rail on wide windows). | Shared Compose UI |
+| 🌐 | English and Spanish UI; adaptive layout (bottom bar on phones, navigation rail on tablets, landscape and wide windows); system back button on Android and Esc on Desktop. | Shared Compose UI |
 
 ## Try it in 2 minutes (for judges)
 

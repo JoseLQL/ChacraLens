@@ -3,7 +3,6 @@ package com.chacralens.app.navigation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 
 /**
  * Minimal multiplatform back stack. The bottom of the stack is always a [Destination.Tab].
@@ -23,18 +22,32 @@ class Navigator(start: Destination.Tab = Destination.Tab.ANALYZE) {
 
     /** Pushes [destination]; selecting a tab resets the stack to that tab. */
     fun navigate(destination: Destination) {
-        stack.update { current ->
-            when (destination) {
-                is Destination.Tab -> listOf(destination)
-                else -> current + destination
-            }
+        stack.value = when (destination) {
+            is Destination.Tab -> listOf(destination)
+            else -> stack.value + destination
         }
     }
 
-    /** Pops the top screen. Returns `false` when already at a tab root. */
+    /** `true` when [back] has somewhere to go, so the system back action must not close the app. */
+    val canGoBack: Boolean get() = canGoBack(stack.value)
+
+    /**
+     * System back behavior, as in most Android apps: pop the top screen; on the root of another tab,
+     * return to the home tab ([Destination.Tab.ANALYZE]). Returns `false` on the home tab root,
+     * where the platform may close the app.
+     */
     fun back(): Boolean {
-        if (stack.value.size <= 1) return false
-        stack.update { it.dropLast(1) }
+        val current = stack.value
+        if (!canGoBack(current)) return false
+        stack.value = if (current.size > 1) current.dropLast(1) else listOf(HOME)
         return true
+    }
+
+    companion object {
+        /** Tab that the back action returns to before leaving the app. */
+        val HOME: Destination.Tab = Destination.Tab.ANALYZE
+
+        /** Same rule as [canGoBack], for a back stack observed by the UI. */
+        fun canGoBack(backStack: List<Destination>): Boolean = backStack.size > 1 || backStack.firstOrNull() != HOME
     }
 }

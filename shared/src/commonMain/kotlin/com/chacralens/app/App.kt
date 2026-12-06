@@ -1,5 +1,9 @@
 package com.chacralens.app
 
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -69,12 +73,12 @@ private fun AppShell(navigator: Navigator = koinInject()) {
     val backStack by navigator.backStack.collectAsStateWithLifecycle()
     val current = backStack.last()
     val currentTab = backStack.first() as Destination.Tab
-    PlatformBackHandler(enabled = backStack.size > 1) { navigator.back() }
+    PlatformBackHandler(enabled = Navigator.canGoBack(backStack)) { navigator.back() }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         if (maxWidth >= WideLayoutBreakpoint) {
             Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-                Row(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+                Row(modifier = Modifier.fillMaxSize().safeDrawingPadding().consumeWindowInsets(WindowInsets.safeDrawing)) {
                     NavigationRail(
                         header = {
                             Text(
@@ -108,7 +112,8 @@ private fun AppShell(navigator: Navigator = koinInject()) {
             ) { padding ->
                 Surface(
                     color = MaterialTheme.colorScheme.background,
-                    modifier = Modifier.fillMaxSize().padding(padding),
+                    // Consumed so screens can add imePadding() without counting the bottom bar twice.
+                    modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding),
                 ) {
                     ScreenContent(current, navigator)
                 }
@@ -127,7 +132,8 @@ private fun RowScope.BottomItem(
         selected = selected,
         onClick = { navigator.navigate(item.tab) },
         icon = { Icon(item.icon, contentDescription = null) },
-        label = { Text(stringResource(item.label)) },
+        // One line on every phone width: long labels are shortened instead of wrapping.
+        label = { Text(stringResource(item.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
     )
 }
 

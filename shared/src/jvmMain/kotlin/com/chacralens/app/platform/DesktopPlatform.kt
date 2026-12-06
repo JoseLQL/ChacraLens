@@ -1,6 +1,7 @@
 package com.chacralens.app.platform
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -44,7 +45,39 @@ actual fun rememberImagePicker(onImage: (ByteArray) -> Unit): ImagePicker {
 
 @Composable
 actual fun PlatformBackHandler(enabled: Boolean, onBack: () -> Unit) {
-    // Desktop has no system back action; the in-app back arrow is used instead.
+    val currentOnBack by rememberUpdatedState(onBack)
+    val isEnabled by rememberUpdatedState(enabled)
+    DisposableEffect(Unit) {
+        val callback: () -> Boolean = {
+            if (isEnabled) {
+                currentOnBack()
+                true
+            } else {
+                false
+            }
+        }
+        DesktopBack.register(callback)
+        onDispose { DesktopBack.unregister(callback) }
+    }
+}
+
+/**
+ * Desktop equivalent of the Android back button: the window calls [dispatch] when Esc is pressed,
+ * and the most recent enabled [PlatformBackHandler] handles it.
+ */
+object DesktopBack {
+    private val callbacks = mutableListOf<() -> Boolean>()
+
+    internal fun register(callback: () -> Boolean) {
+        callbacks += callback
+    }
+
+    internal fun unregister(callback: () -> Boolean) {
+        callbacks -= callback
+    }
+
+    /** Returns `true` when a screen handled the back action. */
+    fun dispatch(): Boolean = callbacks.asReversed().any { it() }
 }
 
 private val TimestampFormat = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.getDefault())

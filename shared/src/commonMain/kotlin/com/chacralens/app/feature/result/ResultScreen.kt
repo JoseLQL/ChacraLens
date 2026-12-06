@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -148,20 +149,26 @@ fun ResultScreen(
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 20.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                if (wide) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                        LeafPhoto(diagnosis, heatmapState, onToggleHeatmap, modifier = Modifier.weight(1f))
-                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                            DiagnosisDetails(diagnosis, isSaving, followUpLink, onSave, onStartFollowUp)
+                Column(
+                    // Readable width on tablets and landscape phones; the square photo never grows beyond 560 dp.
+                    modifier = Modifier.widthIn(max = if (wide) 1100.dp else 560.dp).fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    if (wide) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                            LeafPhoto(diagnosis, heatmapState, onToggleHeatmap, modifier = Modifier.weight(1f))
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                                DiagnosisDetails(diagnosis, isSaving, followUpLink, onSave, onStartFollowUp)
+                            }
                         }
+                    } else {
+                        LeafPhoto(diagnosis, heatmapState, onToggleHeatmap, modifier = Modifier.fillMaxWidth())
+                        DiagnosisDetails(diagnosis, isSaving, followUpLink, onSave, onStartFollowUp)
                     }
-                } else {
-                    LeafPhoto(diagnosis, heatmapState, onToggleHeatmap, modifier = Modifier.fillMaxWidth())
-                    DiagnosisDetails(diagnosis, isSaving, followUpLink, onSave, onStartFollowUp)
+                    Spacer(Modifier.height(8.dp))
                 }
-                Spacer(Modifier.height(8.dp))
             }
         }
     }
@@ -359,6 +366,7 @@ private fun ProbabilityBars(prediction: Prediction) {
                     Text(
                         stringResource(label.displayName),
                         style = MaterialTheme.typography.bodySmall,
+                        maxLines = 2,
                         modifier = Modifier.width(120.dp),
                     )
                     LinearProgressIndicator(
