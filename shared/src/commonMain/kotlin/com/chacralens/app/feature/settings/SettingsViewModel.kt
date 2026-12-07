@@ -38,6 +38,11 @@ class SettingsViewModel(
     private val resetDone = MutableStateFlow(false)
     val isResetDone: StateFlow<Boolean> = resetDone.asStateFlow()
 
+    private val cloudResetFailed = MutableStateFlow(false)
+
+    /** `true` when the last reset could not delete the cloud copy (no internet). */
+    val isCloudResetFailed: StateFlow<Boolean> = cloudResetFailed.asStateFlow()
+
     /** Saves the code only when the user confirms it, never while typing. */
     fun onFarmCodeSaved(code: String) {
         viewModelScope.launch { updateFarmCode(code) }
@@ -45,7 +50,7 @@ class SettingsViewModel(
 
     fun onReset() {
         viewModelScope.launch {
-            resetAllData()
+            cloudResetFailed.value = !resetAllData()
             resetDone.value = true
         }
     }

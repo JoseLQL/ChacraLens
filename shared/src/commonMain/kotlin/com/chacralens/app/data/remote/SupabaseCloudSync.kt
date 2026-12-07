@@ -11,6 +11,7 @@ import com.chacralens.app.platform.deviceKind
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder
+import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.parameter
@@ -112,6 +113,15 @@ class SupabaseCloudSync(
             )
             RemoteAnalysis(analysis, row.photoPath?.let { downloadThumbnail(it) })
         }
+    }
+
+    override suspend fun deleteFarm(farmCode: String) {
+        val response = client.delete("$baseUrl/rest/v1/analyses") {
+            authorize()
+            farm(farmCode)
+            parameter("farm_code", "eq.$farmCode")
+        }
+        if (!response.status.isSuccess()) response.fail("farm delete")
     }
 
     private suspend fun downloadThumbnail(path: String): ByteArray? = runCatching {

@@ -47,6 +47,7 @@ import chacralens.shared.generated.resources.settings_farm_code
 import chacralens.shared.generated.resources.settings_farm_code_hint
 import chacralens.shared.generated.resources.settings_reset
 import chacralens.shared.generated.resources.settings_reset_done
+import chacralens.shared.generated.resources.settings_reset_local_only
 import chacralens.shared.generated.resources.settings_cloud_auto
 import chacralens.shared.generated.resources.settings_title
 import com.chacralens.app.core.ui.ChacraCard
@@ -64,11 +65,13 @@ fun SettingsRoute(onBack: () -> Unit, viewModel: SettingsViewModel = koinViewMod
     val syncState by viewModel.syncState.collectAsStateWithLifecycle()
     val pendingCount by viewModel.pendingCount.collectAsStateWithLifecycle()
     val resetDone by viewModel.isResetDone.collectAsStateWithLifecycle()
+    val cloudResetFailed by viewModel.isCloudResetFailed.collectAsStateWithLifecycle()
     SettingsScreen(
         settings = settings,
         syncState = syncState,
         pendingCount = pendingCount,
         resetDone = resetDone,
+        cloudResetFailed = cloudResetFailed,
         onFarmCodeSaved = viewModel::onFarmCodeSaved,
         onReset = viewModel::onReset,
         onBack = onBack,
@@ -82,6 +85,7 @@ fun SettingsScreen(
     syncState: SyncState,
     pendingCount: Int,
     resetDone: Boolean,
+    cloudResetFailed: Boolean,
     onFarmCodeSaved: (String) -> Unit,
     onReset: () -> Unit,
     onBack: () -> Unit,
@@ -96,7 +100,7 @@ fun SettingsScreen(
             }
             Text(stringResource(Res.string.settings_title), style = MaterialTheme.typography.titleLarge)
         }
-        SettingsContent(settings, syncState, pendingCount, resetDone, onFarmCodeSaved, onReset)
+        SettingsContent(settings, syncState, pendingCount, resetDone, cloudResetFailed, onFarmCodeSaved, onReset)
     }
 }
 
@@ -106,6 +110,7 @@ private fun SettingsContent(
     syncState: SyncState,
     pendingCount: Int,
     resetDone: Boolean,
+    cloudResetFailed: Boolean,
     onFarmCodeSaved: (String) -> Unit,
     onReset: () -> Unit,
 ) {
@@ -132,9 +137,9 @@ private fun SettingsContent(
             }
             if (resetDone) {
                 Text(
-                    stringResource(Res.string.settings_reset_done),
+                    stringResource(if (cloudResetFailed) Res.string.settings_reset_local_only else Res.string.settings_reset_done),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (cloudResetFailed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }

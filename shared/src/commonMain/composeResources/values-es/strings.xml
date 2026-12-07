@@ -146,7 +146,7 @@
     <string name="settings_cloud_last_sync">Última sincronización: %1$s</string>
     <string name="settings_cloud_error">Falló la última sincronización: %1$s</string>
     <string name="settings_reset">Borrar todos los datos</string>
-    <string name="settings_reset_done">Se borraron todos los datos locales.</string>
+    <string name="settings_reset_done">Se borraron los análisis de esta chacra en este equipo y en la nube.</string>
     <string name="settings_cloud_auto">Se sincroniza solo cada 30 segundos mientras la app está abierta.</string>
     <string name="result_not_a_plant">Solo el %1$s de la foto tiene colores de planta: no parece una hoja. Toma una foto de cerca de una sola hoja de maíz.</string>
     <string name="settings_farm_code_save">Guardar código</string>
@@ -154,4 +154,5 @@
     <string name="settings_farm_code_invalid">Usa al menos 8 letras o números.</string>
     <string name="settings_farm_code_active">Guardado. Este equipo usa este código.</string>
     <string name="follow_up_gallery">Galería</string>
+    <string name="settings_reset_local_only">Se borró este equipo, pero sin internet no se pudo borrar la nube: los análisis volverán al sincronizar. Inténtalo con conexión.</string>
 </resources>

@@ -43,6 +43,9 @@ create policy "farm insert" on public.analyses for insert to anon
   with check (farm_code = public.request_farm_code());
 create policy "farm read" on public.analyses for select to anon
   using (farm_code = public.request_farm_code());
+drop policy if exists "farm delete" on public.analyses;
+create policy "farm delete" on public.analyses for delete to anon
+  using (farm_code = public.request_farm_code());
 
 -- Small JPEG thumbnails (max 256 px). Paths are <farm code>/<random uuid>.jpg and are only
 -- known through the rows above. The bucket serves files by exact path, but nobody can list it:

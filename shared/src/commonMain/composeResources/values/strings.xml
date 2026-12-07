@@ -146,7 +146,7 @@
     <string name="settings_cloud_last_sync">Last sync: %1$s</string>
     <string name="settings_cloud_error">Last sync failed: %1$s</string>
     <string name="settings_reset">Delete all data</string>
-    <string name="settings_reset_done">All local data was deleted.</string>
+    <string name="settings_reset_done">This farm\'s analyses were deleted on this device and in the cloud.</string>
     <string name="settings_cloud_auto">Syncs automatically every 30 seconds while the app is open.</string>
     <string name="result_not_a_plant">Only %1$s of the photo has plant colors, so it does not look like a leaf. Take a close photo of a single corn leaf.</string>
     <string name="settings_farm_code_save">Save code</string>
@@ -154,4 +154,5 @@
     <string name="settings_farm_code_invalid">Use at least 8 letters or numbers.</string>
     <string name="settings_farm_code_active">Saved. This device uses this code.</string>
     <string name="follow_up_gallery">Gallery</string>
+    <string name="settings_reset_local_only">This device was cleared, but the cloud could not be reached: the analyses will come back on the next sync. Try again online.</string>
 </resources>

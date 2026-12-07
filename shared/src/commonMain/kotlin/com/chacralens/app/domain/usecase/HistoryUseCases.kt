@@ -4,7 +4,10 @@ import com.chacralens.app.domain.model.Analysis
 import com.chacralens.app.domain.model.Diagnosis
 import com.chacralens.app.domain.port.AnalysisRepository
 import com.chacralens.app.domain.port.DiagnosisSession
+import com.chacralens.app.domain.port.CloudSync
 import com.chacralens.app.domain.port.FollowUpRepository
+import com.chacralens.app.domain.port.SettingsRepository
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.Flow
 
 /** Observes saved analyses, newest first. */
@@ -30,13 +33,32 @@ class OpenAnalysisUseCase(
     }
 }
 
-/** Deletes all local data (judges utility, SPEC §6). */
+/**
+ * Deletes this farm's data everywhere: first in the cloud (otherwise the next sync would bring it
+ * back), then on this device. Returns `false` when the cloud could not be reached; the local data
+ * is deleted anyway.
+ */
 class ResetAllDataUseCase(
     private val repository: AnalysisRepository,
     private val followUps: FollowUpRepository,
+    private val settings: SettingsRepository,
+    private val cloud: CloudSync,
 ) {
-    suspend operator fun invoke() {
+    suspend operator fun invoke(): Boolean {
+        val cloudDeleted = if (!cloud.isConfigured) {
+            true
+        } else {
+            try {
+                cloud.deleteFarm(settings.current().farmCode)
+                true
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Exception) {
+                false
+            }
+        }
         repository.deleteAll()
         followUps.deleteAll()
+        return cloudDeleted
     }
 }

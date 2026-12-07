@@ -15,6 +15,9 @@ interface CloudSync {
 
     /** Analyses of [farmCode] stored by any device. */
     suspend fun fetchFarm(farmCode: String): List<RemoteAnalysis>
+
+    /** Deletes every analysis of [farmCode] from the cloud. */
+    suspend fun deleteFarm(farmCode: String)
 }
 
 /** Port: makes small JPEG thumbnails for upload. */

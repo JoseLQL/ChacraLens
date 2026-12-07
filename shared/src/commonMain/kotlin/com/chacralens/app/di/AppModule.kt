@@ -109,7 +109,7 @@ val appModule: Module = module {
     factory { ObserveHistoryUseCase(get()) }
     factory { LoadAnalysisImageUseCase(get()) }
     factory { OpenAnalysisUseCase(get(), get()) }
-    factory { ResetAllDataUseCase(get(), get()) }
+    factory { ResetAllDataUseCase(get(), get(), get(), get()) }
     factory { StartFollowUpUseCase(get(), get(), get()) }
     factory { CompleteFollowUpUseCase(get(), get(), get()) }
     factory { ObservePendingFollowUpsUseCase(get(), get()) }
