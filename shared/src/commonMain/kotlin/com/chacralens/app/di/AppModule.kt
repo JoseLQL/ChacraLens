@@ -48,6 +48,7 @@ import com.chacralens.app.feature.settings.SettingsViewModel
 import com.chacralens.app.ml.ModelSpec
 import com.chacralens.app.navigation.Navigator
 import io.ktor.client.HttpClient
+import io.ktor.client.plugins.HttpTimeout
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -78,7 +79,18 @@ val appModule: Module = module {
     single<AnalysisRepository> { SqliteAnalysisRepository(get(), get()) }
     single<FollowUpRepository> { SqliteFollowUpRepository(get()) }
     single<SettingsRepository> { SqliteSettingsRepository(get()) }
-    single { HttpClient { expectSuccess = false } }
+    single {
+        HttpClient {
+            expectSuccess = false
+            // Without limits, a request started just before the network drops can hang and stall
+            // every later sync; with them it fails fast and the next cycle retries.
+            install(HttpTimeout) {
+                connectTimeoutMillis = 8_000
+                socketTimeoutMillis = 15_000
+                requestTimeoutMillis = 20_000
+            }
+        }
+    }
     single<CloudSync> { SupabaseCloudSync(get(), CloudConfig.SUPABASE_URL, CloudConfig.SUPABASE_ANON_KEY) }
     single {
         SyncEngine(

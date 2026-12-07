@@ -26,6 +26,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.chacralens.app.domain.usecase.SyncEngine
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import chacralens.shared.generated.resources.Res
 import chacralens.shared.generated.resources.app_name
 import com.chacralens.app.core.ui.ChacraTheme
@@ -74,6 +76,12 @@ private fun AppShell(navigator: Navigator = koinInject()) {
     val current = backStack.last()
     val currentTab = backStack.first() as Destination.Tab
     PlatformBackHandler(enabled = Navigator.canGoBack(backStack)) { navigator.back() }
+    // Coming back to the app (for example after turning Wi-Fi on) syncs at once instead of waiting.
+    val syncEngine: SyncEngine = koinInject()
+    LifecycleResumeEffect(Unit) {
+        syncEngine.requestSync()
+        onPauseOrDispose { }
+    }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         if (maxWidth >= WideLayoutBreakpoint) {

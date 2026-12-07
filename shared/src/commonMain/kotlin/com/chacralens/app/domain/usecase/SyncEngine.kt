@@ -58,7 +58,14 @@ class SyncEngine(
         if (!cloud.isConfigured || autoSync?.isActive == true) return
         autoSync = scope.launch {
             while (isActive) {
-                syncNow()
+                // One failed cycle (no network, server error) must never stop the loop.
+                try {
+                    syncNow()
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (error: Exception) {
+                    state.update { it.copy(isSyncing = false, lastError = error.message ?: error::class.simpleName) }
+                }
                 delay(intervalMillis)
             }
         }
