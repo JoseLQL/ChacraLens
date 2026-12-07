@@ -49,24 +49,37 @@ ChacraLens answers three questions with a photo, **without internet**:
 
 No farm or corn leaf needed: the app ships with sample photos.
 
-1. Run the app (see [Run](#run)). Cloud keys are not needed.
+1. Install the ready-made build or run from source (see [Run](#run)). No keys or extra configuration are needed.
 2. **Analyze** tab → under *Try a sample*, tap **Leaf blight** → see the diagnosis, the probabilities and the inference time.
 3. Tap **Show heatmap** → the highlighted area is where the model looked.
 4. Tap **Save**, then **Check treatment in 7 days**.
-5. To see the follow-up without waiting 7 days: tap the bell (top right of Analyze) → on the pending follow-up tap **Choose file** (Desktop) or **Take photo** (Android) → as the "after" photo use a healthy leaf, for example [`samples/sana.jpg`](shared/src/commonMain/composeResources/files/samples/sana.jpg) from this repo → the app reports **Improving** with a before/after comparison.
+5. To see the follow-up without waiting 7 days: tap the bell (top right of Analyze) → on the pending follow-up tap **Choose file** (Desktop) or **Gallery** (Android) → as the "after" photo use a healthy leaf, for example [`samples/sana.jpg`](shared/src/commonMain/composeResources/files/samples/sana.jpg) from this repo → the app reports **Improving** with a before/after comparison.
 6. **Assistant** tab → tap a suggested question, or type *"¿cómo controlo el cogollero?"* or *"how do I prevent rust?"* → the answer shows its source.
 7. **Analyze** a photo that is not a plant (any object or a pet, from the gallery or the file chooser) → the app answers **"Not a corn leaf"** instead of inventing a disease.
 8. **History** tab → filter by disease. **Guide** tab → read any disease card.
 
 ## Run
 
-### Requirements
+### Option A: install the ready-made builds (fastest)
+
+Download from [Releases](https://github.com/JoseLQL/ChacraLens/releases/latest):
+
+| Platform | File | Requirements | Install |
+|---|---|---|---|
+| Android | `androidApp-debug.apk` | Android 7.0 (API 24) or newer | Open the APK on the phone and allow **Install unknown apps** for your browser or file manager when asked. |
+| Windows | `ChacraLens-1.0.0.msi` | Windows 10 or 11, 64-bit | Double-click the MSI. If SmartScreen appears, choose **More info → Run anyway** (the installer is not code-signed). Java is bundled; nothing else to install. |
+
+The release builds include the demo cloud backend, so sync between phone and desktop works out of the box (see [Cloud sync](#optional-cloud-sync)).
+
+### Option B: build from source
+
+#### Requirements
 
 - JDK 17 or newer (CI uses 21)
 - Android SDK (Android Studio or IntelliJ IDEA with the Android plugin) for the Android app
 - Android 7.0 (API 24) or newer, emulator or device
 
-### Commands
+#### Commands
 
 ```bash
 git clone https://github.com/JoseLQL/ChacraLens.git
@@ -88,7 +101,7 @@ Desktop installers: `./gradlew :desktopApp:packageDistributionForCurrentOS` (MSI
 
 ### Optional: cloud sync
 
-The app works **100 % offline** without any configuration. To enable sync:
+The app works **100 % offline** without any configuration. The ready-made builds in Releases already sync with the demo backend. To enable sync when building from source:
 
 1. Create a free project at [supabase.com](https://supabase.com) and run [`docs/supabase.sql`](docs/supabase.sql) in its SQL editor.
 2. Copy `local.properties.example` to `local.properties` and fill in `SUPABASE_URL` and the **publishable / anon** key (never the service role key).
