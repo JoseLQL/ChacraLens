@@ -49,8 +49,10 @@ class ResetAllDataUseCase(
             true
         } else {
             try {
-                cloud.deleteFarm(settings.current().farmCode)
-                true
+                val code = settings.current().farmCode
+                cloud.deleteFarm(code)
+                // Without the delete policy the server answers "OK" and deletes nothing: check it.
+                cloud.fetchFarm(code).isEmpty()
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (error: Exception) {
