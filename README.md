@@ -17,6 +17,8 @@ One Kotlin Multiplatform codebase for an Android phone in the field and a Deskto
 |---|---|---|---|---|
 | ![](docs/screenshots/analyze.png) | ![](docs/screenshots/result.png) | ![](docs/screenshots/followup.png) | ![](docs/screenshots/assistant.png) | ![](docs/screenshots/desktop.png) |
 
+**▶ Demo video (3 min, Android + Desktop): [watch on Google Drive](https://drive.google.com/file/d/165cG2Fx8uRKhbf4uaXY9rhZ4u9005-sq/view?usp=sharing)**
+
 ## Why
 
 I study in Cañete, a farming valley on the coast of Peru where corn is one of the main crops. Leaf diseases such as common rust and leaf blight, and pests such as the fall armyworm, can cut yields when they are noticed late. Many farmers do not have an agronomist nearby, and in the field there is often no mobile signal.
