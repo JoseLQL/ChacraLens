@@ -47,7 +47,7 @@ No farm or corn leaf needed: the app ships with sample photos.
 2. **Analyze** tab → under *Try a sample*, tap **Leaf blight** → see the diagnosis, the probabilities and the inference time.
 3. Tap **Show heatmap** → the highlighted area is where the model looked.
 4. Tap **Save**, then **Check treatment in 7 days**.
-5. To see the follow-up without waiting 7 days: tap the follow-up icon (top right of Analyze) → on the pending follow-up tap **Choose file** (Desktop) or **Take photo** (Android) → as the "after" photo use a healthy leaf, for example [`samples/sana.jpg`](shared/src/commonMain/composeResources/files/samples/sana.jpg) from this repo → the app reports **Improving** with a before/after comparison.
+5. To see the follow-up without waiting 7 days: tap the bell (top right of Analyze) → on the pending follow-up tap **Choose file** (Desktop) or **Take photo** (Android) → as the "after" photo use a healthy leaf, for example [`samples/sana.jpg`](shared/src/commonMain/composeResources/files/samples/sana.jpg) from this repo → the app reports **Improving** with a before/after comparison.
 6. **Assistant** tab → tap a suggested question, or type *"¿cómo controlo el cogollero?"* or *"how do I prevent rust?"* → the answer shows its source.
 7. **Analyze** a photo that is not a plant (any object or a pet, from the gallery or the file chooser) → the app answers **"Not a corn leaf"** instead of inventing a disease.
 8. **History** tab → filter by disease. **Guide** tab → read any disease card.
@@ -86,7 +86,7 @@ The app works **100 % offline** without any configuration. To enable sync:
 
 1. Create a free project at [supabase.com](https://supabase.com) and run [`docs/supabase.sql`](docs/supabase.sql) in its SQL editor.
 2. Copy `local.properties.example` to `local.properties` and fill in `SUPABASE_URL` and the **publishable / anon** key (never the service role key).
-3. Rebuild. In **Settings**, write the same farm code on the phone and on the desktop: an analysis saved on the phone appears on the desktop within 30 seconds.
+3. Rebuild. In **Settings** (gear icon, top right of Analyze), write the same farm code on the phone and on the desktop: an analysis saved on the phone appears on the desktop within 30 seconds.
 
 `local.properties` is git-ignored. A Gradle task turns the two values into a generated `CloudConfig` object at build time.
 
@@ -103,7 +103,7 @@ flowchart LR
         FS[File storage]
     end
     subgraph Shared["commonMain (~91 %)"]
-        UI[Compose UI<br/>5 tabs + screens]
+        UI[Compose UI<br/>4 tabs + screens]
         VM[ViewModels]
         UC[Use cases<br/>Diagnose, Save, Follow-up,<br/>Sync, Assistant]
         ML[DiagnosisEngine<br/>Preprocessor, DecisionRules,<br/>PlantColorCheck, Heatmap]

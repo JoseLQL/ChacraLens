@@ -101,11 +101,11 @@ class ChacraDatabase(
         /** Version stored in SQLite's `user_version`; raise it with each data migration below. */
         const val VERSION = 3
 
-        /** SQL expression for the farm code in use; analyses and follow-ups are shown only for it. */
-        const val CURRENT_FARM = "(SELECT value FROM settings WHERE key = '$FARM_CODE_KEY')"
-
         /** Key of the farm code row in `settings`. */
         const val FARM_CODE_KEY = "farm_code"
+
+        /** SQL expression for the farm code in use; analyses and follow-ups are shown only for it. */
+        const val CURRENT_FARM = "(SELECT value FROM settings WHERE key = '$FARM_CODE_KEY')"
 
         /**
          * Runs on every open: makes sure a farm code exists, then applies data migrations.

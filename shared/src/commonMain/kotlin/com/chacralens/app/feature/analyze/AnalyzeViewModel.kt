@@ -57,6 +57,7 @@ class AnalyzeViewModel(
             }
             AnalyzeEvent.MessageDismissed -> state.update { it.copy(errorMessage = null) }
             AnalyzeEvent.FollowUpsOpened -> navigator.navigate(Destination.FollowUps)
+            AnalyzeEvent.SettingsOpened -> navigator.navigate(Destination.Settings)
         }
     }
 

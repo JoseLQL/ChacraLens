@@ -1,6 +1,9 @@
 package com.chacralens.app.feature.settings
 
 import androidx.compose.foundation.layout.Arrangement
+import chacralens.shared.generated.resources.action_back
+import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import chacralens.shared.generated.resources.settings_farm_code_active
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.filled.CheckCircle
@@ -47,7 +50,6 @@ import chacralens.shared.generated.resources.settings_reset_done
 import chacralens.shared.generated.resources.settings_cloud_auto
 import chacralens.shared.generated.resources.settings_title
 import com.chacralens.app.core.ui.ChacraCard
-import com.chacralens.app.core.ui.ScreenTitle
 import com.chacralens.app.core.ui.SectionLabel
 import com.chacralens.app.domain.model.FarmSettings
 import com.chacralens.app.domain.model.SyncState
@@ -57,7 +59,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /** Stateful entry point of the Settings screen. */
 @Composable
-fun SettingsRoute(viewModel: SettingsViewModel = koinViewModel()) {
+fun SettingsRoute(onBack: () -> Unit, viewModel: SettingsViewModel = koinViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val syncState by viewModel.syncState.collectAsStateWithLifecycle()
     val pendingCount by viewModel.pendingCount.collectAsStateWithLifecycle()
@@ -69,12 +71,37 @@ fun SettingsRoute(viewModel: SettingsViewModel = koinViewModel()) {
         resetDone = resetDone,
         onFarmCodeSaved = viewModel::onFarmCodeSaved,
         onReset = viewModel::onReset,
+        onBack = onBack,
     )
 }
 
 /** Settings: farm code (links phone and desktop), cloud sync status and data reset. */
 @Composable
 fun SettingsScreen(
+    settings: FarmSettings,
+    syncState: SyncState,
+    pendingCount: Int,
+    resetDone: Boolean,
+    onFarmCodeSaved: (String) -> Unit,
+    onReset: () -> Unit,
+    onBack: () -> Unit,
+) {
+    Column(modifier = Modifier.fillMaxSize()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.action_back))
+            }
+            Text(stringResource(Res.string.settings_title), style = MaterialTheme.typography.titleLarge)
+        }
+        SettingsContent(settings, syncState, pendingCount, resetDone, onFarmCodeSaved, onReset)
+    }
+}
+
+@Composable
+private fun SettingsContent(
     settings: FarmSettings,
     syncState: SyncState,
     pendingCount: Int,
@@ -90,8 +117,6 @@ fun SettingsScreen(
             modifier = Modifier.widthIn(max = 640.dp).fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            ScreenTitle(stringResource(Res.string.settings_title))
-
             SectionLabel(stringResource(Res.string.settings_farm))
             ChacraCard { FarmCodeEditor(settings.farmCode, onFarmCodeSaved) }
 

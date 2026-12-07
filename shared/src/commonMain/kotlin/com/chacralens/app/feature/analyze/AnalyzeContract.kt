@@ -21,4 +21,5 @@ sealed interface AnalyzeEvent {
     data class RecentOpened(val id: String) : AnalyzeEvent
     data object MessageDismissed : AnalyzeEvent
     data object FollowUpsOpened : AnalyzeEvent
+    data object SettingsOpened : AnalyzeEvent
 }

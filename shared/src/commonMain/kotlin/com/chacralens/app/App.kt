@@ -144,7 +144,7 @@ private fun ScreenContent(destination: Destination, navigator: Navigator) {
         Destination.Tab.HISTORY -> HistoryRoute()
         Destination.Tab.ASSISTANT -> AssistantRoute()
         Destination.Tab.GUIDE -> GuideScreen(onOpen = { navigator.navigate(Destination.GuideDetail(it.key)) })
-        Destination.Tab.SETTINGS -> SettingsRoute()
+        Destination.Settings -> SettingsRoute(onBack = { navigator.back() })
         Destination.FollowUps -> FollowUpRoute(onBack = { navigator.back() })
         Destination.Result -> ResultRoute(onBack = { navigator.back() })
         is Destination.GuideDetail -> {

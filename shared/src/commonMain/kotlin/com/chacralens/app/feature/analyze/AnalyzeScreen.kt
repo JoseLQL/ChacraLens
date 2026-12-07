@@ -16,7 +16,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -53,6 +54,7 @@ import chacralens.shared.generated.resources.analyze_title
 import chacralens.shared.generated.resources.analyze_try_sample
 import chacralens.shared.generated.resources.app_name
 import chacralens.shared.generated.resources.tab_follow_up
+import chacralens.shared.generated.resources.tab_settings
 import com.chacralens.app.core.ui.AnalysisRow
 import com.chacralens.app.core.ui.ChacraCard
 import com.chacralens.app.core.ui.ChacraColors
@@ -106,8 +108,9 @@ fun AnalyzeScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             AppHeader(
-                pendingFollowUps = state.pendingFollowUps.size,
+                dueFollowUps = state.pendingFollowUps.count { it.followUp.dueAtMillis <= state.nowMillis },
                 onFollowUps = { onEvent(AnalyzeEvent.FollowUpsOpened) },
+                onSettings = { onEvent(AnalyzeEvent.SettingsOpened) },
             )
 
             ChacraCard {
@@ -211,8 +214,9 @@ private fun MessageBanner(text: String, onDismiss: () -> Unit) {
     }
 }
 
+/** App name, then the follow-up bell (red count = control photos due) and the settings gear. */
 @Composable
-private fun AppHeader(pendingFollowUps: Int, onFollowUps: () -> Unit) {
+private fun AppHeader(dueFollowUps: Int, onFollowUps: () -> Unit, onSettings: () -> Unit) {
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
             stringResource(Res.string.app_name),
@@ -224,15 +228,22 @@ private fun AppHeader(pendingFollowUps: Int, onFollowUps: () -> Unit) {
         IconButton(onClick = onFollowUps) {
             BadgedBox(
                 badge = {
-                    if (pendingFollowUps > 0) Badge { Text(pendingFollowUps.toString()) }
+                    if (dueFollowUps > 0) Badge { Text(dueFollowUps.toString()) }
                 },
             ) {
                 Icon(
-                    Icons.Filled.Refresh,
+                    Icons.Filled.Notifications,
                     contentDescription = stringResource(Res.string.tab_follow_up),
                     tint = MaterialTheme.colorScheme.primary,
                 )
             }
+        }
+        IconButton(onClick = onSettings) {
+            Icon(
+                Icons.Filled.Settings,
+                contentDescription = stringResource(Res.string.tab_settings),
+                tint = MaterialTheme.colorScheme.primary,
+            )
         }
     }
 }
