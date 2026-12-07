@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" width="128" alt="ChacraLens logo"></p>
+
 # ChacraLens
 
 [![CI](https://github.com/JoseLQL/ChacraLens/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseLQL/ChacraLens/actions/workflows/ci.yml)

@@ -11,6 +11,7 @@ import androidx.compose.ui.window.rememberWindowState
 import com.chacralens.app.platform.DesktopBack
 import com.chacralens.app.platform.desktopPlatformModule
 import java.awt.Dimension
+import javax.imageio.ImageIO
 
 fun main() = application {
     Window(
@@ -24,6 +25,10 @@ fun main() = application {
     ) {
         // Narrowest window still usable: the phone layout with the bottom bar.
         window.minimumSize = Dimension(380, 600)
+        // Taskbar and title bar icon (the MSI and shortcuts use icons/chacralens.ico).
+        Thread.currentThread().contextClassLoader.getResourceAsStream("chacralens_icon.png")?.use {
+            window.iconImage = ImageIO.read(it)
+        }
         App(platformModule = desktopPlatformModule())
     }
 }
