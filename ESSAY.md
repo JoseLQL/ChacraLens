@@ -1,6 +1,6 @@
 # Essay
 
-I am Jose Luis Quispe Lopez, a seventh-semester Systems Engineering student at Universidad Nacional de Cañete (UNDC), Peru. I live in San Vicente de Cañete, a farming valley on the coast where corn is one of the main crops.
+I am Jose Luis Quispe Lopez, an eighth-semester Systems Engineering student at Universidad Nacional de Cañete (UNDC), Peru. I live in San Vicente de Cañete, a farming valley on the coast where corn is one of the main crops.
 
 At university I have worked on machine learning, web and data projects: a YOLOv8 model that detects lesions in dental X-rays, a Laravel and Supabase system for reporting campus infrastructure failures, Hadoop and Spark pipelines for a big data article, network design, and QA automation with JUnit and Appium for an Android point-of-sale app. ChacraLens is my first complete Kotlin Multiplatform application.
 

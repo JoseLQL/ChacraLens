@@ -183,7 +183,7 @@ The contest essay is in [ESSAY.md](ESSAY.md).
 
 ## Author
 
-**Jose Luis Quispe Lopez**, Systems Engineering student (7th semester), Universidad Nacional de Cañete (UNDC), Peru.
+**Jose Luis Quispe Lopez**, Systems Engineering student (8th semester), Universidad Nacional de Cañete (UNDC), Peru.
 Built for the [Kotlin Multiplatform Contest 2026](https://kotlinconf.com/contest/).
 
 ## License
