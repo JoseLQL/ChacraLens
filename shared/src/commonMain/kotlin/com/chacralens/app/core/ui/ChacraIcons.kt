@@ -19,6 +19,16 @@ object ChacraIcons {
         )
     }
 
+    /** Photo camera with lens: take a photo. */
+    val Camera: ImageVector by lazy {
+        icon(
+            "Camera",
+            "M9,4h6l1.5,2H20a2,2 0 0,1 2,2v10a2,2 0 0,1 -2,2H4a2,2 0 0,1 -2,-2V8a2,2 0 0,1 2,-2h3.5z" +
+                "M12,9a4,4 0 1,0 0,8a4,4 0 1,0 0,-8z" +
+                "M12,11a2,2 0 1,0 0,4a2,2 0 1,0 0,-4z",
+        )
+    }
+
     /** Open book: the disease guide. */
     val Book: ImageVector by lazy {
         icon(

@@ -18,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
@@ -58,6 +57,7 @@ import chacralens.shared.generated.resources.tab_settings
 import com.chacralens.app.core.ui.AnalysisRow
 import com.chacralens.app.core.ui.ChacraCard
 import com.chacralens.app.core.ui.ChacraColors
+import com.chacralens.app.core.ui.ChacraIcons
 import com.chacralens.app.core.ui.FollowUpCard
 import com.chacralens.app.core.ui.SectionLabel
 import com.chacralens.app.core.ui.displayName
@@ -127,7 +127,7 @@ fun AnalyzeScreen(
                         modifier = Modifier.fillMaxWidth().height(56.dp),
                         shape = RoundedCornerShape(14.dp),
                     ) {
-                        Icon(Icons.Filled.Search, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Icon(ChacraIcons.Camera, contentDescription = null, modifier = Modifier.size(20.dp))
                         Text(stringResource(Res.string.analyze_take_photo), modifier = Modifier.padding(start = 8.dp))
                     }
                     OutlinedButton(
