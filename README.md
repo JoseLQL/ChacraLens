@@ -17,7 +17,7 @@ One Kotlin Multiplatform codebase for an Android phone in the field and a Deskto
 |---|---|---|---|---|
 | ![](docs/screenshots/analyze.png) | ![](docs/screenshots/result.png) | ![](docs/screenshots/followup.png) | ![](docs/screenshots/assistant.png) | ![](docs/screenshots/desktop.png) |
 
-**▶ Demo video (3 min, Android + Desktop): [watch on Google Drive](https://drive.google.com/file/d/165cG2Fx8uRKhbf4uaXY9rhZ4u9005-sq/view?usp=sharing)**
+**▶ Demo video (3 min, Android + Desktop): [watch on Google Drive](https://drive.google.com/file/d/1dkCswIH-KekUKecafKZftRCfhUDv7gSz/view?usp=sharing)**
 
 ## Why
 
