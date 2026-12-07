@@ -17,6 +17,8 @@ One Kotlin Multiplatform codebase for an Android phone in the field and a Deskto
 |---|---|---|---|---|
 | ![](docs/screenshots/analyze.png) | ![](docs/screenshots/result.png) | ![](docs/screenshots/followup.png) | ![](docs/screenshots/assistant.png) | ![](docs/screenshots/desktop.png) |
 
+**⬇ Ready-to-install builds (Android APK and Windows MSI): [Releases](https://github.com/JoseLQL/ChacraLens/releases/latest)**
+
 **▶ Demo video (3 min, Android + Desktop): [watch on Google Drive](https://drive.google.com/file/d/1dkCswIH-KekUKecafKZftRCfhUDv7gSz/view?usp=sharing)**
 
 ## Why
