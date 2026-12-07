@@ -177,6 +177,10 @@ Kotlin 2.4 · Compose Multiplatform 1.13 · ONNX Runtime 1.22 · androidx.sqlite
 - An on-device small language model (for example Gemma 3 1B) could rephrase assistant answers while staying grounded on the cited knowledge base and fully offline.
 - iOS target: the shared code is ready; it needs the iOS image decoder, ONNX Runtime binding and picker.
 
+## Essay
+
+The contest essay is in [ESSAY.md](ESSAY.md).
+
 ## Author
 
 **Jose Luis Quispe Lopez**, Systems Engineering student (7th semester), Universidad Nacional de Cañete (UNDC), Peru.
