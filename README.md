@@ -179,6 +179,8 @@ Kotlin 2.4 · Compose Multiplatform 1.13 · ONNX Runtime 1.22 · androidx.sqlite
 
 - Model accuracy needs an honest group-split evaluation and field photos from Cañete farms labeled by an agronomist.
 - The color check does not reject green objects that are not corn (grass, other plants).
+- The release APK is a debug build (~98 MB) that bundles ONNX Runtime and SQLite native libraries for four CPU types. Per-ABI APKs and an R8-optimized release build would bring the download to about 20–25 MB.
+- Large camera photos are decoded at full size for thumbnails; downsampling them would make long histories smoother on low-end phones.
 - Follow-up reminders are shown inside the app; system notifications are not implemented yet.
 - An on-device small language model (for example Gemma 3 1B) could rephrase assistant answers while staying grounded on the cited knowledge base and fully offline.
 - iOS target: the shared code is ready; it needs the iOS image decoder, ONNX Runtime binding and picker.
